@@ -17,13 +17,15 @@ class ExampleTestData:
             example_test_data = json.load(data)
             self.nodecay_anatrans = np.array(example_test_data["nodecay_anatrans"])
             self.lineardecay_anatrans = np.array(example_test_data["lineardecay_anatrans"])
-            self.instantreaction_anatrans = np.array(example_test_data["instantreaction_anatrans"])
+            self.fringe_anatrans = np.array(example_test_data["fringe_anatrans"])
             self.nodecay_mibitrans = np.array(example_test_data["nodecay_mibitrans"])
             self.lineardecay_mibitrans = np.array(example_test_data["lineardecay_mibitrans"])
-            self.instantreaction_mibitrans = np.array(example_test_data["instantreaction_mibitrans"])
+            self.fringe_mibitrans = np.array(example_test_data["fringe_mibitrans"])
             self.nodecay_bioscreen = np.array(example_test_data["nodecay_bioscreen"])
             self.lineardecay_bioscreen = np.array(example_test_data["lineardecay_bioscreen"])
             self.instantreaction_bioscreen = np.array(example_test_data["instantreaction_bioscreen"])
+            # Fringe degradation test uses equivalent input as instant reaction and thus should give same result
+            self.fringe_bioscreen = np.array(example_test_data["instantreaction_bioscreen"])
 
 
 testing_massbalance_nodecay_bio = {

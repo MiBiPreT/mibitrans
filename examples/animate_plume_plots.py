@@ -48,7 +48,7 @@ mbt_model.attenuation_parameters.half_life = 10 * 365
 mbt_results_lindecay = mbt_model.run()
 
 mbt_model.fringe_degradation(ea, 1)
-mbt_results_instant = mbt_model.run()
+mbt_results_fringe = mbt_model.run()
 
 
 # To produce an animation, set `animate` to True. Also assign the animation object to a variable. To view the animation
@@ -61,8 +61,8 @@ plt.clf()
 # Combine multiple models by using list input
 
 anim2 = mbt.centerline(
-    model=[mbt_results_nodecay, mbt_results_lindecay, mbt_results_instant],
-    legend_names=["no decay", "linear decay", "instant reaction"],
+    model=[mbt_results_nodecay, mbt_results_lindecay, mbt_results_fringe],
+    legend_names=["no decay", "linear decay", "core-fringe degradation"],
     animate=True,
 )
 anim2.save("plume_center_animation.gif", fps=10)
@@ -71,9 +71,9 @@ plt.clf()
 # Also works for transverse plots
 
 anim3 = mbt.transverse(
-    model=[mbt_results_nodecay, mbt_results_lindecay, mbt_results_instant],
+    model=[mbt_results_nodecay, mbt_results_lindecay, mbt_results_fringe],
     x_position=150,
-    legend_names=["no decay", "linear decay", "instant reaction"],
+    legend_names=["no decay", "linear decay", "core-fringe degradation"],
     animate=True,
 )
 anim3.save("plume_trans_animation.gif", fps=10)
@@ -82,9 +82,9 @@ plt.clf()
 # For breakthrough curve, animation draws the next point for each time step.
 
 anim4 = mbt.breakthrough(
-    model=[mbt_results_nodecay, mbt_results_lindecay, mbt_results_instant],
+    model=[mbt_results_nodecay, mbt_results_lindecay, mbt_results_fringe],
     x_position=150,
-    legend_names=["no decay", "linear decay", "instant reaction"],
+    legend_names=["no decay", "linear decay", "core-fringe degradation"],
     animate=True,
 )
 anim4.save("plume_btc_animation.gif", fps=10)
@@ -92,7 +92,7 @@ plt.clf()
 
 # Animate 2-dimensional and 3-dimensional plots as well
 
-anim5 = mbt_results_instant.plume_2d(animate=True, cmap="viridis")
+anim5 = mbt_results_fringe.plume_2d(animate=True, cmap="viridis")
 anim5.save("plume_2d_animation.gif", fps=10)
 plt.clf()
 

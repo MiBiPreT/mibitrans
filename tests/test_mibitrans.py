@@ -9,7 +9,7 @@ from mibitrans.transport.models import Mibitrans
     [
         ("test_mibitrans_model_nodecay", "nodecay_mibitrans"),
         ("test_mibitrans_model_lineardecay", "lineardecay_mibitrans"),
-        ("test_mibitrans_model_fringe", "instantreaction_mibitrans"),
+        ("test_mibitrans_model_fringe", "fringe_mibitrans"),
     ],
 )
 @pytest.mark.filterwarnings("ignore:Decay rate was set")

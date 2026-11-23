@@ -84,9 +84,8 @@ plugins:
     default_handler: python
     handlers:
       python:
-        rendering:
-          show_source: true
         options:
+          show_source: true
           show_submodules: true
 - mkdocs-jupyter:
     execute: true

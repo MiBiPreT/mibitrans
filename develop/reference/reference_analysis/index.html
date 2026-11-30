@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/icon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1775,6 +1775,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_plume_length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2270,6 +2281,17 @@
     <span class="md-ellipsis">
       
         calculate_discharge_and_average_source_zone_concentration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_plume_length
       
     </span>
   </a>
@@ -3969,23 +3991,23 @@ Default is 1e-5.</p>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-250" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-250"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_instant_reaction_degraded_mass</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-251" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-251"></a><span class="w">        </span><span class="sd">"""Calculate difference between input model plume mass and no degradation model for instant reaction model."""</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-252" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-252"></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-253" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-253"></a>            <span class="n">plume_mass_t_noBC</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
-<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-254" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-254"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">cxyt_noBC</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cellsize</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">porosity</span><span class="p">,</span>
+<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-253" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-253"></a>            <span class="n">plume_mass_t_nobc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
+<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-254" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-254"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">_cxyt_nobc</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cellsize</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">porosity</span><span class="p">,</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-255" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-255"></a>                <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-256" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-256"></a>            <span class="p">)</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-257" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-257"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-258" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-258"></a>            <span class="n">plume_mass_t_noBC</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
-<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-259" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-259"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">cxyt_noBC</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_t_index</span><span class="p">,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">:]</span>
+<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-258" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-258"></a>            <span class="n">plume_mass_t_nobc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span>
+<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-259" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-259"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">_cxyt_nobc</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_t_index</span><span class="p">,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">:]</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-260" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-260"></a>                <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cellsize</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-261" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-261"></a>                <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">porosity</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-262" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-262"></a>            <span class="p">)</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-263" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-263"></a>
-<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-264" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-264"></a>        <span class="n">degraded_mass_instant_t</span> <span class="o">=</span> <span class="n">plume_mass_t_noBC</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plume_mass_t</span>
+<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-264" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-264"></a>        <span class="n">degraded_mass_instant_t</span> <span class="o">=</span> <span class="n">plume_mass_t_nobc</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plume_mass_t</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-265" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-265"></a>        <span class="k">return</span> <span class="n">degraded_mass_instant_t</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-266" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-266"></a>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-267" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-267"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_electron_acceptor_change</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-268" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-268"></a><span class="w">        </span><span class="sd">"""Calculate the change in electron acceptor mass for given time(s) for instant reaction model."""</span>
-<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-269" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-269"></a>        <span class="n">mass_fraction_degraded_acceptor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">electron_acceptors</span><span class="o">.</span><span class="n">array</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">biodegradation_capacity</span>
+<a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-269" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-269"></a>        <span class="n">mass_fraction_degraded_acceptor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">electron_acceptors</span><span class="o">.</span><span class="n">array</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">_biodegradation_capacity</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-270" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-270"></a>        <span class="n">electron_acceptor_change</span> <span class="o">=</span> <span class="p">{}</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-271" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-271"></a>        <span class="n">electron_acceptors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"oxygen"</span><span class="p">,</span> <span class="s2">"nitrate"</span><span class="p">,</span> <span class="s2">"ferrous_iron"</span><span class="p">,</span> <span class="s2">"sulfate"</span><span class="p">,</span> <span class="s2">"methane"</span><span class="p">]</span>
 <a id="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-272" name="mibitrans.analysis.mass_balance.MassBalance--source--__codelineno-0-272"></a>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ea</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">electron_acceptors</span><span class="p">):</span>
@@ -4583,11 +4605,11 @@ can be used in transport equations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mibitrans/analysis/parameter_calculations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-10">10</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-11">11</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-10" name="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_biodegradation_capacity</span><span class="p">(</span><span class="n">electron_acceptors</span><span class="p">,</span> <span class="n">utilization_factor</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-11" name="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-11"></a><span class="w">    </span><span class="sd">"""Determine biodegradation capacity based on electron acceptor concentrations and utilization factor."""</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-12" name="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-12"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">electron_acceptors</span><span class="o">.</span><span class="n">array</span> <span class="o">/</span> <span class="n">utilization_factor</span><span class="o">.</span><span class="n">array</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-13" name="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_biodegradation_capacity</span><span class="p">(</span><span class="n">electron_acceptors</span><span class="p">,</span> <span class="n">utilization_factor</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-14" name="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-14"></a><span class="w">    </span><span class="sd">"""Determine biodegradation capacity based on electron acceptor concentrations and utilization factor."""</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-15" name="mibitrans.analysis.parameter_calculations.calculate_biodegradation_capacity--source--__codelineno-0-15"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">electron_acceptors</span><span class="o">.</span><span class="n">array</span> <span class="o">/</span> <span class="n">utilization_factor</span><span class="o">.</span><span class="n">array</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4610,21 +4632,21 @@ can be used in transport equations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mibitrans/analysis/parameter_calculations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-79">79</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-80">80</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-81">81</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-82">82</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-82">82</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-83">83</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-84">84</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-85">85</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-86">86</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-79" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-79"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_decay_ratios</span><span class="p">(</span><span class="n">decay_rates</span><span class="p">,</span> <span class="n">mass_ratios</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-80" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-80"></a><span class="w">    </span><span class="sd">"""Calculate decay ratios between contaminants in chain decay."""</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-81" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-81"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">decay_rates</span><span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-82" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-82"></a>    <span class="n">decay_ratios</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-83" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-83"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-84" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-84"></a>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-85" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-85"></a>            <span class="n">decay_ratios</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">mass_ratios</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">decay_rates</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">decay_rates</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">decay_rates</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-86" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-86"></a>    <span class="k">return</span> <span class="n">decay_ratios</span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-89">89</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-82" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-82"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_decay_ratios</span><span class="p">(</span><span class="n">decay_rates</span><span class="p">,</span> <span class="n">mass_ratios</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-83" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-83"></a><span class="w">    </span><span class="sd">"""Calculate decay ratios between contaminants in chain decay."""</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-84" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-84"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">decay_rates</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-85" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-85"></a>    <span class="n">decay_ratios</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-86" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-86"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-87" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-87"></a>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-88" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-88"></a>            <span class="n">decay_ratios</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">mass_ratios</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">decay_rates</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">decay_rates</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">decay_rates</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-89" name="mibitrans.analysis.parameter_calculations.calculate_decay_ratios--source--__codelineno-0-89"></a>    <span class="k">return</span> <span class="n">decay_ratios</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4647,10 +4669,7 @@ can be used in transport equations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mibitrans/analysis/parameter_calculations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-15">15</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-16">16</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-17">17</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-18">18</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-18">18</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-19">19</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-20">20</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-21">21</a></span>
@@ -4670,30 +4689,331 @@ can be used in transport equations.</p>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-35">35</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-36">36</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-37">37</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-15" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_discharge_and_average_source_zone_concentration</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-16" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-16"></a><span class="w">    </span><span class="sd">"""Calculate discharge through source zone and average source zone concentration, returned in respective order."""</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-17" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-17"></a>    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"instant_reaction"</span><span class="p">:</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-18" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-18"></a>        <span class="n">bc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">biodegradation_capacity</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-19" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-19"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-20" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-20"></a>        <span class="n">bc</span> <span class="o">=</span> <span class="mi">0</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-21" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-21"></a>    <span class="n">y_src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-22" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-22"></a>    <span class="n">y_src</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-23" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-23"></a>    <span class="n">c_src</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_concentration</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-24" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-24"></a>    <span class="n">Q</span> <span class="o">=</span> <span class="p">(</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-25" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-25"></a>        <span class="n">model</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">velocity</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-26" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-26"></a>        <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">porosity</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-27" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-27"></a>        <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">depth</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-28" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-28"></a>        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_src</span><span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-29" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-29"></a>        <span class="o">*</span> <span class="mi">2</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-30" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-30"></a>    <span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-31" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-31"></a>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-32" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-32"></a>    <span class="n">weighted_conc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span><span class="p">))</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-33" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-33"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span><span class="p">)):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-34" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-34"></a>        <span class="n">weighted_conc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_src</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y_src</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">c_src</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-35" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-35"></a>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-36" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-36"></a>    <span class="n">c0_avg</span> <span class="o">=</span> <span class="n">bc</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weighted_conc</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_src</span><span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-37" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-37"></a>
-<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-38" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-38"></a>    <span class="k">return</span> <span class="n">Q</span><span class="p">,</span> <span class="n">c0_avg</span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-18" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_discharge_and_average_source_zone_concentration</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-19" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-19"></a><span class="w">    </span><span class="sd">"""Calculate discharge through source zone and average source zone concentration, returned in respective order."""</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-20" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-20"></a>    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"instant_reaction"</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-21" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-21"></a>        <span class="n">bc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">_biodegradation_capacity</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-22" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-22"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-23" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-23"></a>        <span class="n">bc</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-24" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-24"></a>    <span class="n">y_src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-25" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-25"></a>    <span class="n">y_src</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-26" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-26"></a>    <span class="n">c_src</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_concentration</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-27" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-27"></a>    <span class="n">Q</span> <span class="o">=</span> <span class="p">(</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-28" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-28"></a>        <span class="n">model</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">velocity</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-29" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-29"></a>        <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">hydrological_parameters</span><span class="o">.</span><span class="n">porosity</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-30" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-30"></a>        <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">depth</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-31" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-31"></a>        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_src</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-32" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-32"></a>        <span class="o">*</span> <span class="mi">2</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-33" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-33"></a>    <span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-34" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-34"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-35" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-35"></a>    <span class="n">weighted_conc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span><span class="p">))</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-36" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-36"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">source_parameters</span><span class="o">.</span><span class="n">source_zone_boundary</span><span class="p">)):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-37" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-37"></a>        <span class="n">weighted_conc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_src</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y_src</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">c_src</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-38" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-38"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-39" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-39"></a>    <span class="n">c0_avg</span> <span class="o">=</span> <span class="n">bc</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">weighted_conc</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y_src</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-40" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-40"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-41" name="mibitrans.analysis.parameter_calculations.calculate_discharge_and_average_source_zone_concentration--source--__codelineno-0-41"></a>    <span class="k">return</span> <span class="n">Q</span><span class="p">,</span> <span class="n">c0_avg</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="mibitrans.analysis.parameter_calculations.calculate_plume_length" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_plume_length</span><span class="p">(</span><span class="n">velocity</span><span class="p">,</span> <span class="n">alpha_x</span><span class="p">,</span> <span class="n">alpha_y</span><span class="p">,</span> <span class="n">alpha_z</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">decay_rate</span><span class="p">,</span> <span class="n">c0</span><span class="p">,</span> <span class="n">stoichiometric_ea_concentration</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Estimate plume length based on flow, transport and degradation.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>velocity</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Flow velocity in the direction of the groundwater gradient.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alpha_x</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Longitudinal dispersivity.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alpha_y</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Horizontal transverse dispersivity.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>alpha_z</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Vertical transverse dispersivity.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>width</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Contaminant source width (from 0 to Y).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>depth</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Contaminant source depth.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>decay_rate</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First order (linear) decay coefficient.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>c0</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Contaminant source concentration (for multiple source zones, use average source zone concentration).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>stoichiometric_ea_concentration</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Electron acceptor concentration stoichiometrically equal to
+electron donor. In case no fringe degradation is modelled, it is equal to 0.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>plume_length</code></td>            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Estimated plume length at model steady state.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>mibitrans/analysis/parameter_calculations.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-155">155</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-109" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-109"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_plume_length</span><span class="p">(</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-110" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-110"></a>    <span class="n">velocity</span><span class="p">,</span> <span class="n">alpha_x</span><span class="p">,</span> <span class="n">alpha_y</span><span class="p">,</span> <span class="n">alpha_z</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">decay_rate</span><span class="p">,</span> <span class="n">c0</span><span class="p">,</span> <span class="n">stoichiometric_ea_concentration</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-111" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-111"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-112" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-112"></a><span class="w">    </span><span class="sd">"""Estimate plume length based on flow, transport and degradation.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-113" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-113"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-114" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-114"></a><span class="sd">    Args:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-115" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-115"></a><span class="sd">        velocity (float): Flow velocity in the direction of the groundwater gradient.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-116" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-116"></a><span class="sd">        alpha_x (float): Longitudinal dispersivity.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-117" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-117"></a><span class="sd">        alpha_y (float): Horizontal transverse dispersivity.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-118" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-118"></a><span class="sd">        alpha_z (float): Vertical transverse dispersivity.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-119" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-119"></a><span class="sd">        width (float): Contaminant source width (from 0 to Y).</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-120" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-120"></a><span class="sd">        depth (float): Contaminant source depth.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-121" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-121"></a><span class="sd">        decay_rate (float): First order (linear) decay coefficient.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-122" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-122"></a><span class="sd">        c0 (float): Contaminant source concentration (for multiple source zones, use average source zone concentration).</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-123" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-123"></a><span class="sd">        stoichiometric_ea_concentration (float): Electron acceptor concentration stoichiometrically equal to</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-124" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-124"></a><span class="sd">            electron donor. In case no fringe degradation is modelled, it is equal to 0.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-125" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-125"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-126" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-126"></a><span class="sd">    Returns:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-127" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-127"></a><span class="sd">        plume_length (float): Estimated plume length at model steady state.</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-128" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-128"></a><span class="sd">    """</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-129" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-129"></a>    <span class="n">max_length</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">width</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-130" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-130"></a>    <span class="k">if</span> <span class="n">stoichiometric_ea_concentration</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-131" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-131"></a>        <span class="n">limit</span> <span class="o">=</span> <span class="n">stoichiometric_ea_concentration</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-132" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-132"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-133" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-133"></a>        <span class="n">limit</span> <span class="o">=</span> <span class="n">c0</span> <span class="o">*</span> <span class="mf">0.01</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-134" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-134"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-135" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-135"></a>    <span class="c1"># Equation used is t-&gt;infinity for Anatrans core-fringe degradation equation at plume center. Reminicent of equation</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-136" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-136"></a>    <span class="c1"># 23 of Gutierrez-Neri et al. (2009), but corrected for critiques of Hunkeler et al. (2010).</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-137" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-137"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">residual</span><span class="p">(</span><span class="n">pl</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-138" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-138"></a><span class="w">        </span><span class="sd">"""Calculate for which plume length equation is 0 at t-&gt;infinity."""</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-139" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-139"></a>        <span class="n">degradation_term</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">((</span><span class="n">pl</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">alpha_x</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">decay_rate</span> <span class="o">*</span> <span class="n">alpha_x</span> <span class="o">/</span> <span class="n">velocity</span><span class="p">)))</span> <span class="o">+</span> <span class="p">(</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-140" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-140"></a>            <span class="n">stoichiometric_ea_concentration</span> <span class="o">/</span> <span class="n">c0</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-141" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-141"></a>        <span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-142" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-142"></a>        <span class="n">horizontal_transverse_term</span> <span class="o">=</span> <span class="n">erf</span><span class="p">(</span><span class="n">width</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">alpha_y</span> <span class="o">*</span> <span class="n">pl</span><span class="p">)))</span> <span class="k">if</span> <span class="n">alpha_y</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-143" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-143"></a>        <span class="n">vertical_transverse_term</span> <span class="o">=</span> <span class="n">erf</span><span class="p">(</span><span class="n">depth</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">alpha_z</span> <span class="o">*</span> <span class="n">pl</span><span class="p">)))</span> <span class="k">if</span> <span class="n">alpha_z</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-144" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-144"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-145" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-145"></a>        <span class="k">return</span> <span class="n">c0</span> <span class="o">*</span> <span class="n">degradation_term</span> <span class="o">*</span> <span class="n">horizontal_transverse_term</span> <span class="o">*</span> <span class="n">vertical_transverse_term</span> <span class="o">-</span> <span class="n">limit</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-146" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-146"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-147" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-147"></a>    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-148" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-148"></a>    <span class="k">while</span> <span class="n">residual</span><span class="p">(</span><span class="n">max_length</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-149" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-149"></a>        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-150" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-150"></a>        <span class="n">max_length</span> <span class="o">*=</span> <span class="mi">2</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-151" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-151"></a>        <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-152" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-152"></a>            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"Failed to determine plume length. Returning nan."</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-153" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-153"></a>            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-154" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-154"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-155" name="mibitrans.analysis.parameter_calculations.calculate_plume_length--source--__codelineno-0-155"></a>    <span class="k">return</span> <span class="n">brentq</span><span class="p">(</span><span class="n">residual</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="n">max_length</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4716,10 +5036,7 @@ can be used in transport equations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mibitrans/analysis/parameter_calculations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-65">65</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-66">66</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-67">67</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-68">68</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-68">68</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-69">69</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-70">70</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-71">71</a></span>
@@ -4727,18 +5044,21 @@ can be used in transport equations.</p>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-73">73</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-74">74</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-75">75</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-76">76</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-65" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-65"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_source_depletion</span><span class="p">(</span><span class="n">hydrological_parameters</span><span class="p">,</span> <span class="n">source_parameters</span><span class="p">,</span> <span class="n">biodegradation_capacity</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-66" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-66"></a><span class="w">    </span><span class="sd">"""Calculate source depletion rate based on input parameters."""</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-67" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-67"></a>    <span class="k">if</span> <span class="n">source_parameters</span><span class="o">.</span><span class="n">total_mass</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-68" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-68"></a>        <span class="n">Q</span><span class="p">,</span> <span class="n">c0_avg</span> <span class="o">=</span> <span class="n">_calculate_discharge_and_average_source_zone_concentration</span><span class="p">(</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-69" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-69"></a>            <span class="n">hydrological_parameters</span><span class="p">,</span> <span class="n">source_parameters</span><span class="p">,</span> <span class="n">biodegradation_capacity</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-70" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-70"></a>        <span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-71" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-71"></a>        <span class="n">k_source</span> <span class="o">=</span> <span class="n">Q</span> <span class="o">*</span> <span class="n">c0_avg</span> <span class="o">/</span> <span class="n">source_parameters</span><span class="o">.</span><span class="n">total_mass</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-72" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-72"></a>    <span class="c1"># If source mass is infinite, no source depletion is considered</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-73" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-73"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-74" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-74"></a>        <span class="n">k_source</span> <span class="o">=</span> <span class="mi">0</span>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-75" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-75"></a>
-<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-76" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-76"></a>    <span class="k">return</span> <span class="n">k_source</span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-79">79</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-68" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-68"></a><span class="k">def</span><span class="w"> </span><span class="nf">calculate_source_depletion</span><span class="p">(</span><span class="n">hydrological_parameters</span><span class="p">,</span> <span class="n">source_parameters</span><span class="p">,</span> <span class="n">biodegradation_capacity</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-69" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-69"></a><span class="w">    </span><span class="sd">"""Calculate source depletion rate based on input parameters."""</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-70" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-70"></a>    <span class="k">if</span> <span class="n">source_parameters</span><span class="o">.</span><span class="n">total_mass</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-71" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-71"></a>        <span class="n">Q</span><span class="p">,</span> <span class="n">c0_avg</span> <span class="o">=</span> <span class="n">_calculate_discharge_and_average_source_zone_concentration</span><span class="p">(</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-72" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-72"></a>            <span class="n">hydrological_parameters</span><span class="p">,</span> <span class="n">source_parameters</span><span class="p">,</span> <span class="n">biodegradation_capacity</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-73" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-73"></a>        <span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-74" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-74"></a>        <span class="n">k_source</span> <span class="o">=</span> <span class="n">Q</span> <span class="o">*</span> <span class="n">c0_avg</span> <span class="o">/</span> <span class="n">source_parameters</span><span class="o">.</span><span class="n">total_mass</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-75" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-75"></a>    <span class="c1"># If source mass is infinite, no source depletion is considered</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-76" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-76"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-77" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-77"></a>        <span class="n">k_source</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-78" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-78"></a>
+<a id="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-79" name="mibitrans.analysis.parameter_calculations.calculate_source_depletion--source--__codelineno-0-79"></a>    <span class="k">return</span> <span class="n">k_source</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4761,10 +5081,7 @@ can be used in transport equations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mibitrans/analysis/parameter_calculations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-89"> 89</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-90"> 90</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-91"> 91</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-92"> 92</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-92"> 92</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-93"> 93</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-94"> 94</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-95"> 95</a></span>
@@ -4775,21 +5092,24 @@ can be used in transport equations.</p>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-100">100</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-101">101</a></span>
 <span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-103">103</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-89" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-89"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform_chain_concentrations</span><span class="p">(</span><span class="n">concentration_iterable</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">decay_ratios</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-90" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-90"></a><span class="w">    </span><span class="sd">"""Convert concentrations for chain decay into the transformed domain, or vice versa."""</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-91" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-91"></a>    <span class="n">ni</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">concentration_iterable</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-92" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-92"></a>    <span class="n">transformed_concentrations</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">ni</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-93" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-93"></a>    <span class="n">transformed_concentrations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">concentration_iterable</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-94" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-94"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ni</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-95" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-95"></a>        <span class="n">transform_total</span> <span class="o">=</span> <span class="mi">0</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-96" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-96"></a>        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-97" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-97"></a>            <span class="n">loop_iterable</span> <span class="o">=</span> <span class="n">transformed_concentrations</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="k">if</span> <span class="n">inverse</span> <span class="k">else</span> <span class="n">concentration_iterable</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-98" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-98"></a>            <span class="n">transform_total</span> <span class="o">+=</span> <span class="n">loop_iterable</span> <span class="o">*</span> <span class="n">decay_ratios</span><span class="p">[</span><span class="n">m</span> <span class="p">:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-99" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-99"></a>        <span class="k">if</span> <span class="n">inverse</span><span class="p">:</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-100" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-100"></a>            <span class="n">transform_total</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-101" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-101"></a>        <span class="n">transformed_concentrations</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">concentration_iterable</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">transform_total</span>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-102" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-102"></a>
-<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-103" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-103"></a>    <span class="k">return</span> <span class="n">transformed_concentrations</span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-106">106</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-92" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-92"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform_chain_concentrations</span><span class="p">(</span><span class="n">concentration_iterable</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">decay_ratios</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">inverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-93" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-93"></a><span class="w">    </span><span class="sd">"""Convert concentrations for chain decay into the transformed domain, or vice versa."""</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-94" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-94"></a>    <span class="n">ni</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">concentration_iterable</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-95" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-95"></a>    <span class="n">transformed_concentrations</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">ni</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-96" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-96"></a>    <span class="n">transformed_concentrations</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">concentration_iterable</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-97" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-97"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ni</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-98" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-98"></a>        <span class="n">transform_total</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-99" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-99"></a>        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-100" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-100"></a>            <span class="n">loop_iterable</span> <span class="o">=</span> <span class="n">transformed_concentrations</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="k">if</span> <span class="n">inverse</span> <span class="k">else</span> <span class="n">concentration_iterable</span><span class="p">[</span><span class="n">m</span><span class="p">]</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-101" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-101"></a>            <span class="n">transform_total</span> <span class="o">+=</span> <span class="n">loop_iterable</span> <span class="o">*</span> <span class="n">decay_ratios</span><span class="p">[</span><span class="n">m</span> <span class="p">:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-102" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-102"></a>        <span class="k">if</span> <span class="n">inverse</span><span class="p">:</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-103" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-103"></a>            <span class="n">transform_total</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-104" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-104"></a>        <span class="n">transformed_concentrations</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">concentration_iterable</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">transform_total</span>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-105" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-105"></a>
+<a id="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-106" name="mibitrans.analysis.parameter_calculations.transform_chain_concentrations--source--__codelineno-0-106"></a>    <span class="k">return</span> <span class="n">transformed_concentrations</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -6256,7 +6576,7 @@ If not specified, a temporary working directory is used.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../assets/fontawesome.min.js"></script>
       

@@ -12,8 +12,8 @@ nav:
   - Introduction: introduction/introduction.md
   - Getting Started: examples/basic_use_of_mibitrans.ipynb
   - Background:
-    - Transport Theory: background/transporttheory.md
-    - Transport Model Setup: background/modelsetup.md
+    - Reactive Transport Theory: background/transporttheory.md
+    - Transport Model Implementations: background/modelsetup.md
     - Core-fringe Degradation: background/core-fringe.md
     - Mass Balance: background/massbalance.md
     - Chain Decay: background/chaindecay.md
@@ -21,7 +21,7 @@ nav:
   - Implementation: 
     - Implementation: implementation/implementation.md
     - Example Data: implementation/exampledata.md
-    - Parameter Overview: background/parameters.md
+    - Parameter Overview: implementation/parameters.md
   - Examples & Benchmarking:
     - Bemidji Oil Pipeline Burst: examples/example_bemidji.ipynb
     - Keesler Air-Force Base: examples/example_keesler.ipynb

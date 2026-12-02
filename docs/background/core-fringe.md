@@ -1,103 +1,117 @@
 # Core-fringe Degradation
 
-## Concept
+## Background
+
 Reactive behavior of contaminants in the context of biodegradation is typically divided into two categories depending on the location at which it occurs: in the plume interior (core) or at the plume fringe. 
 
-Plume core degradation is the result of anaerobic processes involving manganese reduction, iron reduction sulphate reduction and methanogenesis. Electron acceptors for these processes are available for overall plume degradation, but reactions are generally slow. 
+In biodegradation reactions of petroleum-hydrocarbons, the contaminants act as electron donor (ED) and their consumtion requires availability of electron acceptors (EA), such as oxygen, nitrate, or iron (III).
 
 Processes such as aerobic respiration, denitrification, and sulphate reduction are reflected through reactions taking place at the plume fringes. Within the plume, electron acceptors such as oxygen and nitrate are quickly consumed. Supply of electron acceptors from background groundwater into the plume is limited by dispersion at the plume fringes.
 
-Both degradation processes can be included to a reactive transport model. Core degradation can be reflected through linear decay that is part of the transport solutions in to the ADE where the decay term controlls the magnitude by the decay rate $\mu$. Fringe-degradation can be included through superposition (details specified below). *Gutierrez-Neri et al.*, 2009 first presented an analytical approach combining both reactive processes, core and fringe degradation, in contaminant plume modeling. Hunkeler et al., *2010* suggested a correction to parts of the solution. We make use of this corrected analytical model of the core-fringe degradation approach for implementation in `mibitrans`.
+Plume core degradation is the result of anaerobic processes involving manganese reduction, iron reduction sulphate reduction and methanogenesis. Electron acceptors for these processes are available for overall plume degradation, but reactions are generally slow. 
+
+Both degradation processes can be included to a reactive transport model using different mathematical approaches. Core degradation can be reflected through linear decay. Mathematically, the process is directly included in the ADE formulation and the magnitude of the decay is controlled by the decay rate $\mu$. Fringe-degradation can be included through superposition of the solution of the ADE (details specified below).
+
+The idea of fringe-degradation in transport models goes back to *Borden et al.* (1986). The concept was included in the BIOPLUME software and later in the BIOSCREEN software as the *instantaneous reaction* model. Though, no analytical derivation of the approach was published until the paper of *Ham et al. (2004)* who presented a solution for steady state plumes. 
+
+*Gutierrez-Neri et al., (2009)* first presented an analytical approach combining both reactive processes, core and fringe degradation, in contaminant plume modeling. *Hunkeler et al., (2010)* suggested a correction to parts of the solution. We make use of this corrected analytical model of the core-fringe degradation approach for implementation in `mibitrans`.
 
 ---
 
-## Background
-*Borden et al.* (1986), used a numerical model of the 2D-ADE for a non-degrading, non-reactive tracer to model transport of both electron acceptor (EA) and electron donor (ED). 
-Provided velocity field and transport coefficients are the same, a superposition method can be used to determine resulting concentration distribution of a degradation reaction between EA and ED. 
-Defined as $C_{ED} = C_{ED}^T - \frac{C_{EA}^T}{f}$.
-Where $C_{ED}$ is the electron donor concentration after biodegradation, 
-$C_{ED}^T$ is the total (pre-biodegradation) electron donor concentration, 
-$C_{EA}^T$ is the total (pre-biodegradation) electron acceptor concentration 
-and f is the mass ratio of EA to ED consumed in the biodegradation reaction.
-This equation implies that $1mol$ of EA is responsible for degradation of $1mol$ ED.
-This is however not the case in most biodegradation reactions, in which case concentrations of ED and EA should be presented in the same stoichiometric units, which is elaborated upon in `Biodegradation stoichiometry` below.
-For simplicity going forward, assume a conceptual biodegradation reaction $n_1 ED + n_2 EA \to n_3 P$, where $n$ is the stoichiometric coefficient and P is the degradation product, where $n$ is 1.
+## Fringe-degradation
 
-In case of Borden et al. (1986) specifically, Oxygen was used as electron acceptor, but this method of superposition is only considerd valid if the reaction between the EA and ED is rapid compared to the groundwater flow velocity, where EA concentration is the only limiting factor.
-Under this assumption, the biodegradation reaction is considered as an 'instantaneous' reaction, where EA and ED cannot co-exist.
-Furthermore, for multiple EA species, it is assumed that there is no preference in the order in which they occur.
-And that there is no preference for a specific pair of ED and EA.
+### Concept
 
----
+We assume that the bimolecular reaction between the EA (e.g. oxygen or nitrate) and the ED (contaminants) is rapid compared to the groundwater flow velocity. Then, EA concentrations are the only limiting factor and EA and ED cannot co-exist.
 
-## Analytical solution for fringe degradation
+The mathematical concept to derive the concentration of the contaminants left after reaction with available EA is based on superposition. Shortly said, the concentration of EA and ED potentially available for a reaction are determined and the resulting contaminant concentration is the result of the differences.
 
-This approach was included in the BIOPLUME software, and later as the instantaneous reaction model in BIOSCREEN, where the same principle was applied to an analytical solution.
-The paper of Koussis et al. (2003) investigates the validity of the instantaneous reaction model, by comparing it to a kinetic numerical model.
-Concluding that in general it is valid except near the source zone or during initial plume development.
-Though, no analytical derivation of this approach was published until the paper of Ham et al. (2004).
-Discussing the mathematical derivation is somewhat beyond the scope, but importantly, the analysis of Ham et al. (2004) also highlights further boundary values and limitations of the approach.
-For the derivation of the solution, continuous injection at the origin $(x, y) \to (0,0)$ is assumed and $t \to \infty$.
-Due to the latter boundary condition, the derived analytical equation is for steady state, and for determining the plume length.
-Later in the paper, considerations are discussed for a non-steady state plume. For transient cases, the approach only valid where the retardation factor of the ED is equal to that of the EA.
-Though, as the retardation factor only affects transient development of contaminant plume, this assumption is not required for the steady state solution (Ham et al., 2004).
+Total concentrations of EA and ED prior to degradation, $C_{EA}^T$ and  $C_{ED}^T $, can be determinded conceptually from solving the non-reactive ADE, i.e. using one of the three transport models presented in section *Reactive Transport Theory*. *Borden et al.* (1986) used a numerical model of the 2D-ADE for a non-degrading, non-reactive tracer to model transport of both electron donor (ED) and electron acceptor (EA), in their case oxygen.
 
----
+The ED concentration post-degradation $C_{ED}$ can be inferred from superposition, under the assumption that velocity field and transport coefficients are the same:
 
-## Combined core-fringe degradation
-In the case that reaction rate is considered the limiting factor instead of the electron acceptor concentration, the assumption of an instant reaction no longer holds.
-Specifically for anaerobic degradation like interactions with metal oxides or fermentation, this can be the case, usually in the plume center, where oxygen is largely absent.
-These processes can then be approximated by first-order, linear decay.
-[_Claimed in this manner by Gutierrez-Neri et al. (2009), which cites Lovley et al., (1989), however, no support of this is present in that paper. Though, other literature does take this approach for anaerobic degradation as well_].
-Assumption for modelling the biodegradation as first-order decay is that reaction rate is indeed dependent on electron donor concentration, and that the electron acceptor does not deplete.
-The paper of Gutierrez-Neri et al. (2009) describes an analytical solution for the combination of core degradation and fringe degradation.
-In general, this solution looks like:
-
-$$ \tag{1}
-C_{ED}(x,y,z,t) = F_{ED}(x,y,z,t, C^0_{ED},\mu) - (C^0_{EA} - F_{EA}(x,y,z,t,C^0_{EA}))
+$$
+\begin{equation}\tag{1}
+C_{ED} = C_{ED}^T - \frac{C_{EA}^T}{f} 
+\end{equation}
 $$
 
-where $F_{ED}$ is a transport equation for a linearly decaying species with source concentration of $C^0_{ED}$ and degradation rate $\mu$, 
-and $F_{EA}$ is that same transport equation for a conservative species with source concentration $C^0_{EA}$.
-All other transport parameters are the same in $F_{ED}$ and $F_{EA}$.
-For $F$, Gutierrez-Neri et al. (2009) uses the solution of Domenico and Robbins (1985), with linear degradations as in Domenico (1987).
-Hunkeler et al. (2010) pointed out a few issues in the overall formulation of the core-fringe degradation equation, where eq.7 reads:
+where $f$ is the mass ratio of EA to ED consumed in the biodegradation reaction. $f$ captures how many $mol$ of ED can be degraded with $1mol$ of EA depending on the reaction stoichiometry. This is further elaborated on for the contaminants of interest further below in the subsection *Biodegradation stoichiometry*.
 
-$$ \tag{2}
-C_{ED}(x,y,t) = 
-\left\{ 
-    \begin{array}{l}
-        0 \text{ for } C^T_{ED}\cdot \left(K(x,\mu) \cdot\frac{F_1(x,\mu,t)}{F_1(x,t)} + \frac{C^0_{EA}}{C^0_{ED}}\right) \leq C_{0,EA}&\\
-         C^T_{ED}\cdot \left(K(x,\mu) \cdot\frac{F_1(x,\mu,t)}{F_1(x,t)} + \frac{C^0_{EA}}{C^0_{ED}}\right) - C_{0,EA} \text{ elsewhere}
-    \end{array}
-\right\}
+### Assumptions
+
+This conceptual model comes with several assumptions:
+
+- reaction between the EA and ED is rapid compared to the groundwater flow velocity
+- velocity fields and transport coefficients, especially retardation are the same for ED and EA
+- in the presence of multiple EA species, there is no preference in the order of EA consumptions
+- in the presence of multiple ED (and EA), there is no preference for a specific pair of ED and EA
+
+*Koussis et al. (2003)* investigated the validity of the fringe-degradation concept (*instantaneous reaction*), through theoretical analysis and numerical modelling. They concluded that it is generally valid except near the source zone or during initial plume development. The analysis of *Ham et al. (2004)* highlighted further boundary values and limitations of the approach: for the derivation of the solution, continuous injection is assumed at the origin $C(x=0,y=0) = C_0$. The solution is constructed for steady state plumes. For transient cases, the approach is only formally valid where the retardation factor of the ED is equal to that of the EA. 
+
+## Implementation of core-fringe degradation
+
+We outline the construction of the contaminant concentration under core-fringe-degradation from Eq. (1) using the `Bioscreen` transport model. This is based on the analytical equation of *Domenico (1987)* allowing us to follow the lines of *Hunkeler et al., (2010)*. However, the concept of fringe-degradation is also implemented in the `Anatrans` and `Mibitrans` transport model classes. We follow the notation of *Hunkeler et al., (2010)* and *Gutierrez-Neri et al., (2009)* but adapt it to the specific choice of variable names and boundary condition definition, as well as extending it to 3D. For details on the derivation, we refer to *Hunkeler et al., (2010)* and *Gutierrez-Neri et al., (2009)*.
+
+Starting from Eq. (1) and simplifying to $f=1$, we combine the concentration of EAs with the concentration of contaminants acting as EDs. We take into account that the concentration of EDs also undergo linear decay at a degradation rate $\mu$ reflecting core-degradation during transport. This is not the case for the EA's. The equation for  concentration of contaminants post-degradation reads:
+
+$$
+\begin{equation}\tag{2}
+C_{ED}(x,y,z,t) = 
+\max{\left( C^T_{ED}\cdot \left(F_0(x,\mu) \cdot \hat F_1(x,\mu,t)/F_1(x,t) + \frac{C^0_{EA}}{C^0_{ED}}\right) - C^0_{EA}~;~ 0\right)}    
+\end{equation}
 $$
 
-Where
+Note, that the concentration of contaminants post-degradation $C_{ED}^T$ becomes zero when the initial concentration of electron acceptors $C^0_{EA}$ is larger than the calculated difference in pre-degradation concentrations reflecting an abundance of EAs.
 
-$$\tag{3}
-C^T_{ED} = \frac{C^0_{ED}}{4}\cdot F_1(x,t) \cdot F_2(x,y)
+Here $C^0_{ED}$ and $C^0_{EA}$ are the initial concentrations of ED and EA, respectively. The $F_i$ represent the individual terms of the transport solution (compare with the *Domenico* solution in section *Reactive Transport Theory*):
+
+$$
+\begin{equation}\tag{3}
+F_0(x,\mu) = \exp{\left( \frac{x(1-P)}{2\alpha_x} \right)}
+\end{equation}
 $$
 
-$$\tag{4}
-K(x,\mu) = \exp\left[ \left( \frac{x}{2\alpha_x} \right) \left( 1-\sqrt{1+\frac{4\mu \alpha_x}{v}} \right) \right]
+$$
+\begin{equation}\tag{4}
+F_1(x,t) = \text{erfc}\left(\frac{x-vt}{2\sqrt{\alpha_x vt}} \right)
+\end{equation}
 $$
 
-$$\tag{5}
-F_1(x,t) = \text{erfc}\left(\frac{x-vt}{2\sqrt{\alpha_x-vt}} \right)
+$$
+\begin{equation}\tag{5}
+\hat F_1(x,\mu,t) = \text{erfc}\left(\frac{x-vtP}{2\sqrt{\alpha_x vt}} \right)
+\end{equation}
 $$
 
-$$\tag{6}
-F_1(x,\mu,t) = \text{erfc}\left(\frac{x-vt\sqrt{(1+4\mu\alpha_x/v)}}{2\sqrt{\alpha_x-vt}} \right)
+with $P=\sqrt{(1+4\mu\alpha_x/v)}$. The terms including $P$, are impacted by degradation. In case of no decay ($\mu = 0$) , $P$ reduced to $1$, and subsequently, $F_0(\mu=0) = 1$ and $\hat F_1 = F_1$.
+
+$C^T_{ED}$ reflects the concentration of ED invariant to degradation (similar to a conservative tracer):
+
+$$
+\begin{equation}\tag{6}
+C^T_{ED} = \frac{C^0_{ED}}{8}\cdot F_1(x,t) \cdot F_2(x,y) \cdot F_3(x,z)
+\end{equation}
 $$
 
-$$\tag{7}
-F_2(x,y) = \left[ \text{erf}\left(\frac{y + Y/2}{2 \sqrt{\alpha_yx}}\right) - \text{erf}\left( \frac{y - Y/2}{2\sqrt{\alpha_yx}} \right) \right]
+with 
+
+$$
+\begin{equation}\tag{7}
+F_2(x,y) = \left[ \text{erf}\left(\frac{y + Y}{2 \sqrt{\alpha_yx}}\right) - \text{erf}\left( \frac{y - Y}{2\sqrt{\alpha_yx}} \right) \right]
+\end{equation}
+$$
+
+$$
+\begin{equation}\tag{8}
+F_3(x,z) = \left[ \text{erf}\left(\frac{z + Z}{2 \sqrt{\alpha_zx}}\right) - \text{erf}\left( \frac{z - Z}{2\sqrt{\alpha_zx}} \right) \right]
+\end{equation}
 $$
 
 ---
 
 ## Biodegradation stoichiometry
+
 As is, equation (1) is only valid if 1g of EA is used to degrade 1g of ED, which is not the case in any degradation reaction.
 For any equation relating EA and ED concentrations to be valid, there has to be unit stoichiometry.
 In case of BIOSCREEN, this is encapsuled in the Biodegradation Capacity (BC). 
@@ -111,6 +125,7 @@ Conversion to mol electrons per volume is achieved by considering the half-react
 ---
 
 ## Implementation to _mibitrans_
+
 While *Gutierrez-Neri et al. (2009)* and *Hunkeler et al. (2010)* use the *Domenico, (1987)* solution for the core-fringe model, the governing principles apply to the exact (Mibitrans) solution as well.
 However, due to the integral involved in the exact solution, it does not resolve to the form of equation 2, like the fully analytical solutions would.
 Instead, _mibitrans_ uses the implemented transport equations as is, and calculates ED and EA concentrations as follows:
@@ -161,6 +176,7 @@ Values for other biodegradation reactions are often available in literature.
 ---
 
 ## (Source) superposition
+
 The paper of *Gutierrez-Neri et al. (2009)* mentions different source conditions (source depletion, pulse-injection), but does not involve multiple source zones (source-superposition), as implemented in _mibitrans_. As both core-fringe degradation and multiple source zones are based on the principle of superposition, and are linear. Therefore, it can be argued that (at least in the mathematical sense), it is valid to combine these methods. However, no mathematical evidence to support this has been found in literature.
 
 ---

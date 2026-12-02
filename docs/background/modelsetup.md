@@ -2,42 +2,45 @@
 
 ## Overview
 
-`mibitrans` implements all three (semi-)analytical solutions to the reactive transport equations (under given boundary conditions) as provided in section *Transport Theory*:
+`mibitrans` implements all three (semi-)analytical solutions to the reactive transport equations for a constant planar source as provided in section *Reactive Transport Theory*:
 
 - the `Mibitrans` solutions reflecting the exact solution of *Wexler, 1992* / *West et al, [2007]* 
 - the `Anatrans` solution reflecting the *Integral Approximation*
-- the `Bioscreen` solution as implemented by *BIOSCREEN* *[Newell et al, 1996]* based on the *Domenico, [1987]* model
+- the `Bioscreen` solution implementing the *Domenico, [1987]* model as implemented in *BIOSCREEN* *[Newell et al, 1996]*
 
-All three implemented models package extend these solutions in various aspects:
+Each solution provides contaminant concentrations in space and time for the boundary conditions outlined in the *Reactive Transport Theory* section. Specifically, each of the solutions (`Mibitrans`, `Anatrans`, `Bioscreen`) is implemented as model class with a base functionality reflecting the transport of contaminants from a planar source of a single constant concentrations with degradation being described by linear decay.
+
+Furthermore, all three implemented models are extended to account for:
 
 * Core-fringe-degradation
 * Source superposition
 * Source depletion
 
-These adaptations can be applied to each of the transport models. The concepts of the first two adaptations are outlined here, while the last one is outlined in a separate section on the *Core-fringe-degradation*. At the end of this section, the specific equations of the transport models as implemented in `mibitrans` are provided. 
+Each transport solution can thus also provide contaminant concentrations in time and space under changing source conditions and different degradation processes. The concepts of the two source adaptations are outlined here below, while the concept of  core-fringe-degradation is outlined in a separate section. Further below, the specific equations of the transport solutions as implemented in `mibitrans` are provided. 
 
 ---
 
 ## Source Superposition
-Source geometry of PHC contamination after spill events typically shows a spatially extended source zone where concentrations decrease towards the margin. This effect can be accounted for in analytical modeling making use of the concept of source superposition. 
 
-The source is split into $n$ zones of width $2Y_i$ and source concentration $C_{0,i}$ ($i$ represents the zone index). Specifically, the spatially extended source patch located at $x=0$ and $-Y \lt y \lt Y$ is split into $n$ symmetric source zones in $y$ direction, where each source zone $i$ has a width $2Y_i$ (centered around $y=0$) and a source strength $C_i$. Consequently $\sum_i Y_i = Y$. The values of $C_i$ are assumed to gradually decrease. We deliberately chose the source width and source thickness to be $2Y$ and $2Z$ centered around $y=0$ and $z=0$, respectively. This is different from other source boundary definitions (using source dimensions of $Y/2 \lt y \lt Y/2$) often found in respective literature.
+Source geometry of PHC contamination after spill events typically shows a spatially extended source zone where concentrations decrease towards the margins. This effect can be accounted for in analytical modeling making use of the concept of source superposition. 
 
-The linear character of the ADE allows to apply the principle of superposition. The concentration distribution of the overall plume $C(x,y,t)$ can be calculated as sum of the individual concentration calculated for each source zone as outlined below. 
+The source is split into $n$ zones of width $2Y_i$ and source concentration $C_{0,i}$ with $i$ representing the zone index. Specifically, the spatially extended source patch located at $x=0$ and $-Y \lt y \lt Y$ is split into $n$ symmetric source zones in $y$-direction, where each source zone $i$ has a width $2Y_i$ (centered around $y=0$) and a source strength $C_i$. The values of $C_i$ are assumed to gradually decrease. Consequently $\sum_i Y_i = Y$.
+
+We deliberately chose the source width and source thickness to be $2Y$ and $2Z$ centered around $y=0$ and $z=0$, respectively. This is different from other source boundary definitions (using source dimensions of $Y/2 \lt y \lt Y/2$) often found in respective literature.
 
 ---
 
 ## Source Depletion
 
-The source strength $C_s(t)$, as defined in the boundary conditions of the ADE (section **Transport Theory**) accounts for a potential change of source concentration over time. Assuming a source depletion rate (also called source decay rate) $\gamma_s$ and a source concentration of $C_0$ at $t=0$, it is defined as
+The source strength $C_s(t)$, as defined in the boundary conditions of the ADE (section *Reactive Transport Theory*) accounts for a potential change of source concentration over time. Assuming a source depletion rate (also called source decay rate) $\gamma_s$ and an initial source concentration of $C_0$ at $t=0$, the time dependent source strength is defined as
 
 $$
-C_s(t) = C_0 \exp{\left(\gamma_s t\right)}    
+C_s(t) = C_0 \exp{\left(-\gamma_s t\right)}    
 $$
 
 In literature, this process is also often called source decay - we prefer depletion to avoid mix up of decay processes within the contaminant plume.
 
-The source depletion coefficient $\gamma_s$ is dependent on the amount of contaminant flux out of the source zone. If an initial source mass $m_\mathrm{s,0}$ is defined and the source concentration $C_{0,i}$ for each source zone $i$, i.e. the contaminant concentration released to the groundwater, then the source depletion coefficient is calculated accordingly:
+The source depletion coefficient $\gamma_s$ is dependent on the amount of contaminant flux out of the source zone. If an initial source mass $m_\mathrm{s,0}$ is defined as well as the source concentration $C_{0,i}$ for each source zone $i$, i.e. the contaminant concentration released to the groundwater, then the source depletion coefficient is calculated accordingly:
 
 $$
 \gamma_s = \frac{Q \cdot \bar{C_{0}}}{m_\mathrm{s,0}}
@@ -51,7 +54,7 @@ If the source mass is considered to be infinite, $\gamma_s$ resolves to zero, an
 
 ## Boundary Conditions with Source Adaptations
 
-The implemented transport models in the *mibitrans* package make use of boundary conditions including the source adaptions. Starting point remains the 3D advection–dispersion equation (ADE) with linear equilibrium adsorption for uniform flow in the $x$-direction within a homogeneous isotropic porous medium:
+The implemented transport models in the `mibitrans` package make use of boundary conditions including the source adaptations. Starting point remains the 3D advection–dispersion equation (ADE) with linear equilibrium adsorption for uniform flow in the $x$-direction within a homogeneous isotropic porous medium:
 
 $$
 R\frac{\partial C}{\partial t}
@@ -63,10 +66,12 @@ R\frac{\partial C}{\partial t}
 -\mu C
 $$
 
+The concentration distribution of the overall plume C(x,y,t) is calculated as sum of the individual concentration calculated for each source zone. The principle of superposition can be applied here given the linear character of the ADE.
+
 We have $n$ zones of width $2Y_i$ and source concentration $C_{0,i}$ in each of the zones $i$. The actual boundary condition for each source zone $i$ reads
 
 $$
-C_i(x=0, -Y_i^* \lt y \lt Y_i^*, -Z \lt z \lt Z; t) = C_{0,i}^*\,\exp{\left(\gamma_s t\right)}
+C_i(x=0, -Y_i^* \lt y \lt Y_i^*, -Z \lt z \lt Z; t) = C_{0,i}^*\,\exp{\left(-\gamma_s t\right)}
 $$
 
 where $Y_i^*$ is  the net source width and $C_{0,i}^*$ is the net source concentration defined as:
@@ -83,7 +88,7 @@ $$
 
 where the latter does not apply to the most outer source zone, where $C_{0,n}^* = C_{0,n}$.
 
-The contaminant concentration $C_i$ for each source zone $i$ as result of transport can be calculated with any of the ADE solutions as presented in section **Transport Theory**. The concentration distribution of the overall plume $C(x,y,t)$ is the sum of the individual concentrations calculated for each source zone:
+The contaminant concentration $C_i$ for each source zone $i$ as result of transport can be calculated with any of the ADE solutions as presented in section *Reactive Transport Theory*. The concentration distribution of the overall plume $C(x,y,t)$ is the sum of the individual concentrations calculated for each source zone:
 
 $$
 C(x,y,t) = \sum_i^n C_i(x,y,t)
@@ -99,7 +104,7 @@ Find here the equations that have been implemented in the `mibitrans` package as
 
 The fully exact solution of the ADE accounting for a non-constant, time-dependent source concentrations has been presented in *Karanovic et al., [2007]* as extension of the solution of *Wexler, [1992]*.  
 
-The equation implemented in the *mibitrans* model class, also accounts for the option of source superposition with different source values $C^*_{0,i}$, $i = 1,\ldots,n$. There is no resolution in $z$ direction implemented, thus transport is always evaluated at $z=0$. The implemented equation reads:
+The equation implemented in the `Mibitrans` model class, also accounts for the option of source superposition with different source values $C^*_{0,i}$, $i = 1,\ldots,n$. There is no resolution in $z$ direction implemented, thus transport is always evaluated at $z=0$. The implemented equation reads:
 
 The fully exact ADE solution accounting for time-dependent exponential source depletion is:
 
@@ -152,13 +157,13 @@ d\tau
 \end{aligned}
 $$
 
-with $v_R = \frac{v}{R}$ being the retarded velocity of contaminant transport with $v = \frac{Ki}{\theta_e}$ being the groundwater flow velocity. The meaning of the other parameters are repeated in the table in **Overview Parameters**.
+with $v_R = \frac{v}{R}$ being the retarded velocity of contaminant transport with $v = \frac{Ki}{\theta_e}$ being the groundwater flow velocity. The meaning of the other parameters are repeated in the table in *Overview Parameters*.
 
 ---
 
 ### `Anatrans` Model
 
-The equation implemented in the *anatrans* model class is based on the intregral solution (section Transport Theory) that uses a slightly simplified, closed analytical form. As the *mibitrans* model class, it does not resolve the $z$ direction, but transport is always evaluated at $z=0$ and accounts for source depletion and source superposition. The implemented equation reads:
+The equation implemented in the `Anatrans` model class is based on the intregral solution (section Transport Theory) that uses a slightly simplified, closed analytical form. As the `Mibitrans` model class, it does not resolve the $z$ direction, but transport is always evaluated at $z=0$ and accounts for source depletion and source superposition. The implemented equation reads:
 
 $$
 \begin{aligned}
@@ -226,15 +231,15 @@ $$
 
 that accounts for the advective components of the source depletion.
 
-The *anatrans* model equation is identical to equation of the Integral Approximation when substituting $P$ with $\tilde P$ and $C_0$ with $C_0 \exp(\gamma_s t)$ and applying the source superposition.
+The `Anatrans` model equation is identical to equation of the *Integral Approximation* (Eq. 8, section *Reactive Transport Theory*) when substituting $P$ with $\tilde P$ and $C_0$ with $C_0 \exp(-\gamma_s t)$ and applying the source superposition.
 
 ---
 
 ### `Bioscreen` Model
 
-The equation implemented in the *bioscreen* model class is based on the *Bioscreen solution* (section Transport Theory) and follows the same choices as used in the Excel based software BIOSCREEN *[Newell et al., 1996]*.
+The equation implemented in the `Bioscreen` model class is based on the *Domenico, [1987]* solution (Eq. 9, section *Reactive Transport Theory*) and follows the same choices as used in the Excel based software BIOSCREEN [*Newell et al., 1996*].
 
-The model implementation also accounts for the option of source depletion and source superposition. Source depletion is handled by accounting for the loss of concentration in reducing the initial mass relative to the time the plume has traveled. Specifically, the use  by replacing the initial mass in the *Bioscreen solution* with $C_s(x,t) = C_0 \exp{\left( -\gamma_s \left( t-\frac{x}{v}\right)\right)}$. Source superposition is reflected by the different source values $C^*_{0,i}$, $i = 1,\ldots,n$. 
+The model implementation also accounts for the option of source depletion and source superposition. Source depletion is handled by accounting for the loss of concentration in reducing the initial mass relative to the time the plume has traveled. Specifically, the use  by replacing the initial mass in the *Domenico solution* with $C_s(x,t) = C_0 \exp{\left( -\gamma_s \left( t-\frac{x}{v}\right)\right)}$. Source superposition is reflected by the different source values $C^*_{0,i}$, $i = 1,\ldots,n$. 
 
 $$
 \begin{aligned}
@@ -297,7 +302,6 @@ P = \sqrt{1 + 4\mu \alpha_x / v_R}
 $$
 
 Again, the implementation has no dependence on $z$, indicating that it only evaluates the solution at $z=0$ and does not provide a vertically resolved concentration.
-
 
 ---
 

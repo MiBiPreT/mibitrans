@@ -1,6 +1,6 @@
-# Reactive Transport Model
+# Reactive Transport Theory
 
-## Transport Model Definition
+## Definition of Transport Conditions
 
 ### Contaminant Transport Equation
 
@@ -24,10 +24,9 @@ Here $C(x,y,z,t)$ is the contaminant concentration in space $(x \in [0,\infty),y
 
 First order (bio-)degradation is modeled via the sink term $-\mu C$ where $\mu$ is the linear decay/first-order degradation rate. Note that no decay is naturally included by $\mu = 0$.
 
-$D_{x}$, $D_{y}$ and $D_{y}$ are the longitudinal, transverse horizontal and transverse vertical dispersion coefficients, respectively. Dispersion is modeled following the law of *Scheidegger, [1961]*, simplified to the main flow directions, with $D_i = \alpha_i v$ ($i \in \{x,y,z\}$) where $\alpha_x$, $\alpha_y$ and $\alpha_z$ represent longitudinal, transverse horizontal and transverse vertical dispersivity, respectively.
+$D_{x}$, $D_{y}$ and $D_{y}$ are the longitudinal, transverse horizontal and transverse vertical dispersion coefficients, respectively. Dispersion is modeled following the law of *Scheidegger, (1961)*, simplified to the main flow directions, with $D_i = \alpha_i v$; $i \in \{x,y,z\}$  where $\alpha_x$, $\alpha_y$ and $\alpha_z$ represent longitudinal, transverse horizontal and transverse vertical dispersivity, respectively.
 
 Find a tabular overview of all parameter used for transport modeling in `mibitrans` in section *Implementation/Parameter Overview*. 
-
 
 ### Boundary Conditions
 
@@ -39,37 +38,37 @@ C(0, -Y \lt y \lt Y, -Z \lt z \lt Z; t) = C_s(t)
 \end{equation}
 $$
 
-Far-field condition:
+where $C_s(t)$ is the time-dependent source concentration. In a first instance, we focus on a non-depleting, continuous source of strength $C_0$:
 
 $$
-\begin{equation}\tag{3}
+\begin{equation} \tag{3}
+C_s(t) = C_0
+\end{equation}
+$$
+
+Boundary conditions in the far-field are:
+
+$$
+\begin{equation}\tag{4}
 \lim_{r\to\infty} C(r=\sqrt{x^2+y^2+z^2},t) = 0
 \end{equation}
 $$
 
-Zero-gradient conditions at infinity:
+and:
 
 $$
-\begin{equation}\tag{4}
+\begin{equation}\tag{5}
 \frac{\partial C}{\partial x} \to 0, \quad
 \frac{\partial C}{\partial y} \to 0, \quad
 \frac{\partial C}{\partial z} \to 0
 \end{equation}
 $$
 
-Initial condition:
-
-$$
-\begin{equation} \tag{5}
-C(x,y,z,0)=0
-\end{equation}
-$$
-
-If no source depletion is assumed:
+Initial condition is a zero concentration outside the source zone:
 
 $$
 \begin{equation} \tag{6}
-C_s(t) = C_0
+C(x,y,z,0)=0
 \end{equation}
 $$
 
@@ -79,12 +78,9 @@ $$
 
 The transport Eq. (1) can be solved exactly under the specified initial and boundary conditions given in Eqs. (2-6).
 
-
 ### Exact Solution
 
-*Wexler, [1992]* was one of the first to present an exact analytical solution to Eq. (1) without adsorption and without source depletion. 
-*West et al, [2007]* reports the solution to the transport equation (ADE) under the given boundary conditions 
- including linear equilibrium adsorption with:
+*Wexler, (1992)* was one of the first to present an exact analytical solution to Eq. (1) without adsorption and without source depletion. *West et al, (2007)* reports the solution to the transport setting under the given boundary conditions including linear equilibrium adsorption with:
 
 $$
 \begin{equation}\tag{7}
@@ -133,7 +129,7 @@ with $\tau$ being the time integration variable and $\operatorname{erf}$ being t
 
 ### Integral Approximation
 
-The exact solution of the ADE in Eq.7 can be simplified into a fully analytical form by splitting the effect of time on the different directions following the principle $C(x,y,z,t)/C_0 = C(x,t)\cdot C(y,x)\cdot C(z,x)/C_0$. Specifically, we apply to Eq.7 the substitution $\tau = x/v$ (time traveled of advection front) in the error-function terms for the $y$ and $z$ directions. The remaining integral in $\tau$ in Eq.7 for the transport in $x$-direction can be solved as e.g. shown by *Bear, [1979]*. The resulting approximate transport solution is:
+The exact solution of the ADE in Eq. (7) can be simplified into a fully analytical form by splitting the effect of time on the different directions following the principle $C(x,y,z,t)/C_0 = C(x,t)\cdot C(y,x)\cdot C(z,x)/C_0$. Specifically, we apply the substitution $\tau = x/v$ (time traveled of advection front) in the error-function terms for the $y$- and $z$-directions of Eq. (7). The remaining integral in $\tau$ for the transport in $x$-direction can be solved analytically as shown e.g. by *Bear, (1979)*. The resulting approximate transport solution is:
 
 $$
 \begin{equation}\tag{8}
@@ -191,13 +187,11 @@ $$
 P = \sqrt{1 + \frac{4\mu R\alpha_x}{v}}
 $$
 
-The equation provides a closed-form analytical, but approximate solution to the ADE due to the assumptions made for dispersion in the transverse direction. It is thus interesting for screening tool given speed up of calculation, particularly when concentrations in transverse direction are of minor interest.
+The equation provides a closed-form analytical, but approximate solution to the ADE due to the assumptions made for dispersion in the transverse direction. It is interesting for screening tool given speed up of calculation, particularly when concentrations in transverse direction are of minor interest.
 
-### Bioscreen Solution
+### Domenico Model
 
-*BIOSCREEN* *[Newell et al, 1996, 1997]* makes use of the approximate analytical solution of *Domenico, [1987]* in various adaptions. Note that the Domenico-solution has not been derived mathematically rigorous as analytical solution of the ADE, but has been composed of analytical solutions for the individual processes.
-
-The equation of use in *BIOSCREEN* for the case of linear decay of the contaminant within the plume  is given by:
+*Domenico, (1987)* presented a widely used model for the concentration distribution under the transport conditions specified in Eqs. (1)-(7). This solution has not been derived mathematically rigorous as analytical solution of the ADE, but has been composed of analytical solutions for the individual processes. The *Domenico, (1987)* model has been implemented in BIOSCREEN *(Newell et al, 1996, 1997)* for the case of linear decay alongside various adaptations. The fully analytical, but approximate model is given by:
 
 $$
 \begin{equation}\tag{9}
@@ -248,15 +242,13 @@ $$
 P = \sqrt{1 + \frac{4\mu R\alpha_x}{v}}
 $$
 
-The *BIOSCREEN*-Equation is a simplification of the Integral Solution as it truncates the second term in the sum that describes transport in horizontal direction due to advection and dispersion. Truncating the horizontal transport term was presented by *Sauty, [1980]* in the context of the one-dimensional ADE with constant input. He showed that the approximation is close to the non-truncated solution for Peclet-numbers greater then 100, but deviates for Peclet numbers $\lt 100$ which becomes significant with reducing Peclet numbers. Given that macrodispersion due to aquifer heterogeneity can have significant effect the amount of dispersion, Peclet numbers of $>100$ are not guaranteed in field situation, making the approximation questionable as also discussed by *West et al., [2007]*. Modern options of computation also make it unnecessary.
-
-
+The *Domenico, (1987)* model is a simplification of the Integral Solution as it truncates the second term in the sum that describes transport in horizontal direction due to advection and dispersion. Truncating the horizontal transport term was presented by *Sauty, (1980)* in the context of the one-dimensional ADE with constant input. *Sauty, (1980)* showed that the approximation is close to the non-truncated solution for Peclet-numbers greater than 100, but deviates for Peclet numbers smaller than $100$ which becomes significant with reducing Peclet numbers. Given that macrodispersion due to aquifer heterogeneity can have significant effect the amount of dispersion, Peclet numbers of larger than $100$ are not guaranteed in field situation, making the approximation questionable as also discussed by *West et al., (2007)*. Modern options of computation also make it unnecessary.
 
 ---
 
 ## References
 
-Bear, K., *Hydraulics of groundwater*, London ; New York :: McGraw-Hill International Book Co., 1979.
+Bear, K., *Hydraulics of groundwater*, London ; New York; McGraw-Hill International Book Co., 1979.
 
 Domenico, P. A., *An analytical model for multidimensional transport of a decaying contaminant species*, Journal of Hydrology, 91 (1), 49–58, doi:10.1016/0022-1694(87)90127-2, 1987.
 

@@ -28,13 +28,13 @@ The concentration of the contaminants (ED) after fringe degradation is obtained 
 
 $$
 \begin{equation}\tag{1}
-    C^\text{F}_\mathrm{ED} = \max\left\{ C_\mathrm{ED}^T - \frac{C_\mathrm{EA}^T}{f}~;~0 \right\}
+    C^\text{F}_\mathrm{ED} = \max\left\{ C_\mathrm{ED}^T - C_\mathrm{EA,f}^T~;~0 \right\}
 \end{equation}
 $$
 
-Here, $C_{EA}^T$ and $C_{ED}^T $ are total concentrations of EA and ED prior to degradation. Both can be determined from solving the non-reactive ADE, i.e. using one of the three transport model classed implemented in *mibitrans* (section *Reactive Transport Theory*). The formulation ensures non-negative concentrations as $C_\mathrm{ED} = 0$ in case of abundant EA concentrations.
+Here, $C_\mathrm{EA}^T$ and $C_\mathrm{ED}^T $ are total concentrations of EA and ED prior to degradation. The formulation $C_\mathrm{EA,f}^T = \frac{C_\mathrm{EA}^T}{f}$ expresses the concentration of EA as the amount of electron donor it is capable of degrading. Specifically, $f$ captures how many $mol$ of ED can be degraded with $1 mol$ of EA depending on the reaction stoichiometry and molecular weight ratios. Find details in the subsection *Biodegradation stoichiometry* below.
 
-Here $f$ is the mass ratio of EA to ED consumed in the biodegradation reaction. $f$ captures how many $mol$ of ED can be degraded with $1mol$ of EA depending on the reaction stoichiometry. Specifics of the reaction stoichiometry for BTEX as used in *mibitrans* by default are specified below in subsection *Biodegradation stoichiometry*.
+Both concentrations can be determined from solving the non-reactive ADE, i.e. using one of the three transport model classed implemented in *mibitrans* (section *Reactive Transport Theory*). The formulation ensures non-negative concentrations as $C_\mathrm{ED} = 0$ in case of abundant EA concentrations.
 
 ### Assumptions
 
@@ -51,11 +51,11 @@ This conceptual model comes with several assumptions:
 
 ## Core-fringe degradation
 
-The same concept of superposition is applied to construct the concentration of the contaminants (ED) after core-fringe degradation. The difference from Eq. (1) is that we do not use the total concentration of ED invariant to degradation, but the ED concentration subject to core degradation, ie with linear decay: 
+The same concept of superposition is applied to construct the concentration of the contaminants (ED) after core-fringe degradation. The difference from Eq. (1) is that we do not use the total concentration of ED invariant to degradation, but the ED concentration subject to core degradation, i.e., with linear decay: 
 
 $$
 \begin{equation}\tag{2}
-C^\text{CF}_{ED}(x,y,z,t)  = \max \left\{ C^\text{C}_{ED}(x,y,z,t) -  \frac{C_\mathrm{EA}^T}{f}~;~0 \right\} 
+C^\text{CF}_{ED}(x,y,z,t)  = \max \left\{ C^\text{C}_{ED}(x,y,z,t) -  C_\mathrm{EA,f}^T~;~0 \right\} 
 \end{equation}
 $$
 
@@ -63,13 +63,15 @@ Similarly, we can construct the concentration distributions of EA after fringe d
 
 $$
 \begin{equation}\tag{3}
- C_\mathrm{EA} = \max\left\{ \frac{C_\mathrm{EA}^T}{f} - C_\mathrm{ED}^C~;~0 \right\}
+ C_\mathrm{EA,f} = \max\left\{ C_\mathrm{EA,f}^T - C_\mathrm{ED}^C~;~0 \right\}
 \end{equation}
 $$
 
-### Implementation in *mibitrans*
+The concentration $C_\mathrm{EA,f}(x,y,z,t)$ is still expressed as amount of EA capable of degrading ED given stoichiometric relations. Actual concentrations of EA, $C_\mathrm{EA}(x,y,z,t)$ result from back-transformation. Details are outlined in the subsection *Biodegradation stoichiometry* below.
 
-The principle is implemented for all three model classes in *mibitrans*. In each case, concentrations $C^\text{C}_{ED}$ and $C_\mathrm{EA}^T$ are determined using the solution of the respective model class. For the closed form equations of the `Bioscreen` and `Anatrans` model classes simplifications in the equations would be possible, following the lines of *Gutierrez-Neri et al., (2009)* and *Hunkeler et al., (2010)*, who based their derivation on the model of *Domenico, (1987)*. However, the integral form of the exact solution implemented in the `Mibitrans` model class prevents the application of these simplifications. Consequently, concentrations of ED's and EA's pre-degradation ($C^\text{C}_{ED}$ and $C_\mathrm{EA}^T$) are explicitly calculated and we use superposition to calculate concentrations post-degradation as specified in Eqs. (2) and (3).
+### Implementation in _mibitrans_
+
+The principle is implemented for all three model classes in *mibitrans*. In each case, concentrations $C^\text{C}_{ED}$ and $C_\mathrm{EA,f}^T$ are determined using the solution of the respective model class. For the closed form equations of the `Bioscreen` and `Anatrans` model classes simplifications in the equations would be possible, following the lines of *Gutierrez-Neri et al., (2009)* and *Hunkeler et al., (2010)*, who based their derivation on the model of *Domenico, (1987)*. However, the integral form of the exact solution implemented in the `Mibitrans` model class prevents the application of these simplifications. Consequently, concentrations of ED's and EA's pre-degradation ($C^\text{C}_{ED}$ and $C_\mathrm{EA,f}^T$) are explicitly calculated and we use superposition to calculate concentrations post-degradation as specified in Eqs. (2) and (3).
 
 ### Example for `Bioscreen` - model
 
@@ -117,7 +119,7 @@ The total concentration of EA has the form
 
 $$
 \begin{equation}\tag{11}
- C_\mathrm{EA}^T = C^0_\mathrm{EA} - \frac{C^0_\mathrm{EA}}{8}\cdot F_1(x,t) \cdot F_2(x,y) \cdot F_3(x,z)
+ C_\mathrm{EA,f}^T = C^0_\mathrm{EA,f} - \frac{C^0_\mathrm{EA,f}}{8}\cdot F_1(x,t) \cdot F_2(x,y) \cdot F_3(x,z)
 \end{equation}
 $$
 
@@ -127,10 +129,10 @@ $$
 \begin{align}
 C^\text{CF}_{ED}(x,y,z,t)  
  & = \frac{C^0_\mathrm{ED}}{8}\cdot F_0\cdot \hat F_1 \cdot F_2 
-\cdot F_3- \frac{1}{f}\left(C_\mathrm{EA,0} - 
-\frac{C^0_\mathrm{EA}}{8}\cdot F_1\cdot F_2 \cdot F_3\right)\nonumber\\
+\cdot F_3- \left(C^0_\mathrm{EA,f} - 
+\frac{C^0_\mathrm{EA,f}}{8}\cdot F_1\cdot F_2 \cdot F_3\right)\nonumber\\
  & = C^\text{T}_{ED}(x,y,z,t) \left( 
-\frac{F_0\cdot \hat F_1}{F_1} + \frac{1}{f}\frac{C^0_\mathrm{EA}}{C^0_\mathrm{ED}}\right) - \frac{1}{f}C^0_\mathrm{EA}\tag{12}
+\frac{F_0\cdot \hat F_1}{F_1} + \frac{C^0_\mathrm{EA,f}}{C^0_\mathrm{ED}}\right) - C^0_\mathrm{EA,f}\tag{12}
 \end{align}
 $$
 
@@ -140,9 +142,9 @@ where we made use of the total concentration of ED (Eq. 4). For $f=1$, Eq. (12) 
 
 ## Biodegradation stoichiometry
 
-In biodegradation reactions of hydrocarbons reaction stoichiometry is hardly ever 1:1 and thus $f\neq 1$. Fringe degradation reactions typically include multiple ED (such as BTEX) and the three EAs oxygen, nitrate and sulfate. 
+In biodegradation reactions of hydrocarbons reaction stoichiometry is hardly ever 1:1. Fringe degradation reactions typically include multiple ED (such as BTEX) and the three EAs oxygen, nitrate and sulfate. 
 
-As example we list here the fringe-degradation reactions of benzene:
+As an example we list here the fringe-degradation reactions of benzene:
 
 $$
 \begin{equation}\tag{13}
@@ -162,52 +164,70 @@ $$
 \end{equation}
 $$
 
-For a single reaction, $f$, as needed in Eq. (2), results from relating molecular weights $M_{w}$ and the stoichiometric ratio $\Phi$ of the entire (not half) biodegradation reaction:
+For simplifying calculations, we express the concentration of EA as the amount of electron donor it is capable of degrading 
 
 $$
 \begin{equation}\tag{16}
+    C_\mathrm{EA,f}^T = \frac{C_\mathrm{EA}^T}{f}
+\end{equation}
+$$
+
+with 
+
+$$
+\begin{equation}\tag{17}
 f = \frac{\Phi_{EA:ED} M_{w,EA}}{M_{w,ED}} 
 \end{equation}
 $$
 
-$C^0_{EA}$ in Eq. (2) reflects the (measured) concentration  of the particular EA. $\frac{C^0_{EA}}{f}$ then expresses the concentration of electron acceptor as the amount of electron donor it is able to degrade. 
+Here, $\Phi$ is the stoichiometric ratio of the reaction and $M_{w}$ are molecular weights.
 
-For the example of Benzene degradation, the stoichiometric ratios $\Phi_{EA:ED}$ of the reactions are $7.5$ for oxygen, $6$ for nitrate and $3.75$ for sulfate. Find a summary of the stoichiometric ratios for all BTEX compounds as well as for a uniform BTEX mixture in the Table below. Values for other biodegradation reactions can be found in literature, eg *Wiedemeier, (1999)*.
+For the example of Benzene degradation, we have $f_{B:O_2} = 3.1$, $f_{B:NO_3^-} = 4.8$, $f_{B:NO_3^-} = 4.6$. Here we use the stoichiometric ratios $\Phi_{EA:ED}$ of the reactions (Eqs. 13 - 15) and the molecular masses of the compounds: $M_{w,B}= 78.11$ g/mol, $M_{w,O_2} = 32$ g/mol, $M_{w,NO_3^-} = 62$ g/mol, $M_{w,SO_4^{-2}} = 96$ g/mol. 
 
-**Stoichiometric mass ratios $f_{EA:ED}$ of coupled redox reactions of BTEX and EA, based on *Wiedemeier et al., (1999)*.**
+The following table provides a summary of the stoichiometric ratios $\Phi$ for all BTEX compounds as well as for a uniform BTEX mixture. Stoichiometric ratios of other reactions and the molecular masses of the reactants for other biodegradation reactions can be found in literature, e.g. *Wiedemeier et al., (1999)*.
 
 | **EA**  | **Benzene** | **Toluene** | **Ethylbenzene** | **Xylene** | **BTEX** |
 | ------- | -----------:| -----------:| ----------------:| ----------:| --------:|
-| Oxygen  | 3.1         |             |                  |            | 3.14     |
-| Nitrate | 4.8         |             |                  |            | 4.9      |
-| Sulfate | 4.6         |             |                  |            | 4.7      |
+| Oxygen  | 7.5         | 9           | 10.5             | 10.5       | 9.375    |
+| Nitrate | 6           | 7.2         | 8.4              | 8.4        | 7.5      |
+| Sulfate | 3.75        | 4.5         | 5.25             | 5.25       | 4.6875   |
 
-For the calculation in *mibitrans*, we combine all three biodegradation reactions. Since $ \frac{C^0_{EA}}{f}$, the concentration of all electron acceptors expressed as the amount of electron donor they can degrade, depends on the individual (measured) EA concentration, $f$ becomes a placeholder for the sum:
+### Implementation in _mibitrans_
+
+For the calculation in *mibitrans*, we combine all fringe-degradation reactions per ED. To calculate the total concentration of EA (as e.g. in Eq. 11), we need the (measured) concentration $C_\mathrm{EA,f}^{0}$ (transformed to amount of degradable ED) as input. This is constructed by summing the transformed contributions from all reactions:
 
 $$
-\begin{equation} \tag{17}
-   \frac{C^0_{EA}}{f} = \sum_{i=1}^n \frac{C_{EA}^i}{f_{EA:ED}^i} = \sum_{i=1}^n \frac{C_{EA}^i \cdot M_{w,ED}}{\Phi_{EA:ED}^i \cdot M_{w,EA}^i}
+\begin{equation} \tag{18}
+ C^0_{EA,f} =
+\sum_{i=1}^n
+\frac{C_\mathrm{EA}^{0,i}}{f_{EA:ED}^i}
+=\sum_{i=1}^n
+\frac{C_\mathrm{EA}^{0,i} \cdot M_{w,ED}}{\Phi_{EA:ED}^i \cdot M_{w,EA}^i}
 \end{equation}
 $$
 
-$n$ is the number of reactions involved. $C_{EA}^i$ is the (measured) concentration $[g/m^3]$ of electron acceptor $i$ ($EA^i$). $f_{EA:ED}^i$ is the stoichiometric mass ratio of the particular reaction. $M_{w,EA}^i$ the molecular weight in $g/mol$ of $EA^i$. $\Phi_{EA:ED}^i$ is the stoichiometric ratio of the biodegradation reaction of $EA^i$ with the ED. $M_{w,ED}$ is the molecular weight in $g/mol$ of the ED. 
+Here, $n$ is the number of reactions involved. $C_\mathrm{EA}^i$ is the (measured) concentration $[g/m^3]$ of electron acceptor $i$ ($EA^i$). $f_{EA:ED}^i$ is defined in Eq. (19). $M_{w,EA}^i$ is the molecular weight $[g/mol]$ of $EA^i$. $\Phi_{EA:ED}^i$ is the stoichiometric ratio of the biodegradation reaction of $EA^i$ with the ED. $M_{w,ED}$ is the molecular weight in $g/mol$ of the ED. 
 
-The outlined approach as implemented in *mibitrans* is similar to the concept of *Biodegradation Capacity* used in BIOSCREEN with $f$ corresponding to \textit{utilization factors}. *Gutierrez-Neri et al (2009)* uses a different procedure to create stoichiometrically identical EA and ED concentrations. They convert both concentrations to $mol \;e^- /L$. 
+Running *mibitrans* with (core-)fringe degradation for each of the model classes (`Mibitrans`, `Anatrans`, `Bioscreen`) requires the four sets of parameters in Eq. (18) as input from the user. Any number $n$ of bimolecular reactions can be modeled. The four sets are:
 
+- an array of (measured) EA concentrations $C_\mathrm{EA}^i$, $i=1,\ldots,n$
+- an array of EA molecular weights $M_{w,EA}$, $i=1,\ldots,n$
+- an array of EA stoichiometric ratios $\Phi_{EA:ED}$, $i=1,\ldots,n$
+- the ED molecular weight $M_{w,ED}$
 
-### Implementation to _mibitrans_
+Default input values in *mibitrans* for the EA-related parameters are those for BTEX degradation with oxygen, nitrate and sulfate (see Table above) as well as the known molecular weights of the reactants. 
 
-Four additional sets of parameters are needed for running any of the transport model classes in *mibitrans* with (core-)fringe degradation:
+The transformed EA concentration $C_\mathrm{EA,f}(x,y,z,t)$ is calculated, alongside the ED post-degradation concentration, using $C^0_{EA,f}$ and one of the transport solutions of the model classes. The actual EA concentration distribution $C_\mathrm{EA}(x,y,z,t)$ results after back-transformation:
 
-- (measured) electron acceptor concentrations $C_{EA}^i$
-- electron acceptor molar weights $M_{w,EA}$
-- electron acceptor stoichiometric ratio $\Phi_{EA:ED}$
-- electron donor molar weight $M_{w,ED}$
+$$
+\begin{equation}\tag{19}
+C_\mathrm{EA}(x,y,z,t) = C_\mathrm{EA,f}(x,y,z,t) \cdot \frac{C^0_{EA,f}}{\sum_{i=1}^n C_\mathrm{EA}^{0,i}}
+\end{equation}
+$$
 
-The use decides on the set of reactions to include by defining the input values. Four arrays each of length $n$ (reflecting the number of reactions) contain the four listed parametersof the fringe degradation reaction. Internally, the value of $\frac{C^0_{EA}}{f}$ is calculated using Eq. (17) as single input reflecting the concentration of all electron acceptors expressed as the amount of electron donor they can degrade.
-
-After calculating the concentration distribution of the contaminant $C_{ED}(x,y,t)$ and the electron acceptors $C_{EA}(x,y,t)$ post-degradatoin, concentrations of electron acceptors are converted back to their initial units as $C_{EA}^*(x,y,t) = C_{EA}(x,y,t) \frac{C_{0,EA}}{\sum_{i=1}^n C_{EA}^i}$. $C_{EA}^*(x,y,t)$ represents the sum of electron acceptor concentrations in $g/m^3$.
-
+The outlined approach as implemented in *mibitrans* is similar to the concept of *Biodegradation Capacity* used in BIOSCREEN with $f$ corresponding to the *Utilization Factor*. While *BIOSCREEN* uses the degradation by iron-reduction and methanogenesis in the *Instantaneous Reaction Model* (corresponding to fringe-degradation), *mibitrans* only takes oxygen, nitrate, and sulfate as default EAs for fringe-degradation.
+ *Gutierrez-Neri et al, (2009)* uses a different procedure to create stoichiometrically identical EA and ED concentrations. They convert both concentrations to $mol \;e^- /L$. 
+ 
 
 
 ---
@@ -224,7 +244,7 @@ Borden, R. C., and P. B. Bedient (1986). *Transport of dissolved hydrocarbons in
 
 Borden, R. C., Bedient, P. B., Lee, M. D., Ward, C. H., & Wilson, J. T. (1986). *Transport of dissolved hydrocarbons influenced by oxygen-limited biodegradation: 2. Field application*,  Water Resources Research, 22(13), 1983–1990. https://doi.org/10.1029/WR022i013p01983
 
-Domenico, P. A. (1987), *An analytical model for multidimensional transport of a decaying contaminant species*, Journal of Hydrology, 91 (1), 49–58, doi:10.1016/0022-1694(87)90127-2.
+Domenico, P. A. (1987), *An analytical model for multidimensional transport of a decaying contaminant species*, Journal of Hydrology, 91 (1), 49–58, https://doi.org/10.1016/0022-1694(87)90127-2.
 
 Gutierrez-Neri, M., Ham, P. A. S., Schotting, R. J., & Lerner, D. N. (2009). *Analytical modelling of fringe and core biodegradation in groundwater plumes*, Journal of Contaminant Hydrology, 107(1), 1–9. https://doi.org/10.1016/j.jconhyd.2009.02.007
 

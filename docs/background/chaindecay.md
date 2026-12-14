@@ -7,7 +7,7 @@ Dechlorination of perchloroethene (PCE) to the (relatively) safe ethene involves
 
 $PCE \to TCE \to DCE \to VC \to Ethene$
 
-Various tools have been developed to model the fate of these contaminants, such as BIOCHLOR (*Aziz et al., 2000*). BIOCHLOR is similar to BIOSCREEN (*Newell et al., 1996*) in setup and design, but uses a slighly more accurate analytical solution of the contaminant transport equation (the one implemented as `Anatrans` solution in the `mibirem` package). While BIOCHLOR is designed towards modeling chlorinated solvents, the procedure can be applied to any sequential degradation process and is as such easily included to `mibitrans`.
+Various tools have been developed to model the fate of these contaminants, such as BIOCHLOR (*Aziz et al., 2000*). BIOCHLOR is similar to BIOSCREEN (*Newell et al., 1996*) in setup and design, but uses a slighly more accurate analytical solution of the contaminant transport equation (the one implemented as `Anatrans` solution in the *mibitrans* package). While BIOCHLOR is designed towards modeling chlorinated solvents, the procedure can be applied to any sequential degradation process and is as such easily included to *mibitrans*.
 
 ---
 

@@ -1,15 +1,15 @@
 # Mass Balance
 
-Mass balance is calculated based on determined concentrations based on the transport model choice. At any point in time $t$, the current mass of pure phase contaminant in the source zone is calculated via
+Mass balance is calculated based on determined concentrations depending on the transport model choice. At any point in time $t$, the current mass of pure phase contaminant in the source zone is calculated via
 
 $$
-m_{\mathrm{s}}(t) = m_\mathrm{s,0}\cdot e^{-\gamma_s \cdot t}
+m_{\mathrm{s}}(t) = m^0_\mathrm{s}\cdot e^{-\gamma_s \cdot t}
 $$
 
 The mass of contaminant that has left the source zone is thus:
 
 $$
-\Delta m_{\mathrm{s}}(t) = m_\mathrm{s,0} - m_\mathrm{s}(t)
+\Delta m_{\mathrm{s}}(t) = m^0_\mathrm{s} - m_\mathrm{s}(t)
 $$
 
 The plume mass is calculated as

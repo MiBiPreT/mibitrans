@@ -19,8 +19,8 @@ The spatial resolution of the plume is fixed to 11 steps over the plume length a
 
 ## Transport Model
 
-Transport in *BIOSCREEN* is modelled based on the analytical model of *Domenico*, [1987]. The actual implementation is the same as the equation for the *Bioscreen* Model Class in the `mibitrans` package. 
-The *Domenico*-solution has not been derived with mathematical rigor as analytical solution of the ADE, but has been composed of analytical solutions for the individual processes. As *Domenico*, [1987] writes, *"an exact solution to this problem cannot avoid some form of numerical integration"*. The provided analytical expression approximates the concentration distribution of a decaying species that is released to the aquifer as an extended pulse. *West et al., 2007* provides a detailed overview on the effects of the approximations in the *Domenico*-solution and potential error it can introduce to solute transport predictions.
+Transport in *BIOSCREEN* is modelled based on the analytical model of *Domenico, (1987)*. The actual implementation is the same as the equation for the `Bioscreen` Model Class in the *mibitrans* package. 
+The *Domenico*-solution has not been derived with mathematical rigor as analytical solution of the ADE, but has been composed of analytical solutions for the individual processes. As *Domenico, (1987)* writes, *"an exact solution to this problem cannot avoid some form of numerical integration"*. The provided analytical expression approximates the concentration distribution of a decaying species that is released to the aquifer as an extended pulse. *West et al., (2007)* provides a detailed overview on the effects of the approximations in the *Domenico*-solution and potential error it can introduce to solute transport predictions.
 
 Specifically, the *Domenico*-model takes the following assumption on initial and boundary conditions:
 
@@ -32,7 +32,7 @@ Specifically, the *Domenico*-model takes the following assumption on initial and
 
 *BIOSCREEN* does not directly use the Domenico model, but an extension regarding source handling and retardation. For the cases of linear decay of the contaminant (and the case of no decay), a source decay term is included that accounts for reduction/depletion of the input concentration from the source in the form.
 
-*BIOSCREEN* uses a superposition approach in combination with the *Domenico-model* to model instantaneous aerobic and anaerobic reactions in groundwater, based on available concentrations of electron acceptors (EAs). They argue that the comparison to more complex models resolving the processes shows good agreement (within the range of assumptions) justifying the use of this heuristic approach for reactive transport modelling. This *Instant Reaction Model* approach can be understood as a special form of the fringe-degradation approach. 
+*BIOSCREEN* uses a superposition approach in combination with the *Domenico-model* to model instantaneous aerobic and anaerobic reactions in groundwater, based on available concentrations of electron acceptors (EAs). They argue that the comparison to more complex models resolving the processes shows good agreement (within the range of assumptions) justifying the use of this heuristic approach for reactive transport modelling. This *Instant Reaction Model* approach can be understood as a different formulation of the fringe-degradation approach. 
 
 ---
 
@@ -40,22 +40,24 @@ Specifically, the *Domenico*-model takes the following assumption on initial and
 
 ### Background / History
 
-The *instantaneous reaction model* is based on the concept developed by *Connor et al., [1994]* using a solution for contaminant transport (advection, dispersion, retardation) and adapting it to account for the influence of chemical reactions during transport. Specifically, the effect of degradation is superimposed based on domain average electron acceptor (EA) concentrations. *Connor et al., [1994]* compared his method with results of the BIOPLUME II model *[Rifai et al., 1990]* and determined that results are similar for biodegradable contaminants with retardation factors $R \leq 6$.
+The *instantaneous reaction model* is based on the concept developed by *Connor et al., (1994)* using a solution for contaminant transport (advection, dispersion, retardation) and adapting it to account for the influence of chemical reactions during transport. Specifically, the effect of degradation is superimposed based on domain average electron acceptor (EA) concentrations. *Connor et al., (1994)* compared his method with results of the BIOPLUME II model *(Rifai et al., 1990)* and determined that results are similar for biodegradable contaminants with retardation factors $R \leq 6$.
+
+The *instantaneous reaction model* is conceptually close to the concept of fringe-degradation. However, the formulation follows a different path and is more closely taylored to the fast degradation reactions of BTEX. Note that *BIOSCREEN* does not only considers oxygen, nitrate, and sulfate reductions, but also includes degradation by iron-reduction and methanogenesis in the *Instantaneous Reaction Model*. In contrast, fringe-degradation in *mibitrans* uses only oxygen, nitrate, and sulfate as default EAs.
 
 ---
 
 ### Concept
 
-The *instantaneous reaction model* is based on the assumption that degradation is fast, i.e. instantaneous compared to the time scale of other processes, such as transport. Specifically, the rate of biodegradation is not limited by microbial kinetics. For oxygen this is well accepted and shown by *Borden et al., [1986]*. For anaerobic degradation this is concluded from results of *Connor et al., [1994]*. The model further assumes that contaminants and EA's travel at the same transport rate, i.e. retardation is negligible. The validity of this assumption was shown by *Borden et al., [1986]* for oxygen and some hydrocarbon, but not for other EA's. *[Newell et al., 1996]* reports that the assumption holds for other EAs and retardation factors  $R\leq6$.
+The *instantaneous reaction model* is based on the assumption that degradation is fast, i.e. instantaneous compared to the time scale of other processes, such as transport. Specifically, the rate of biodegradation is not limited by microbial kinetics. For oxygen this is well accepted and shown by *Borden et al., (1986)*. For anaerobic degradation this is concluded from results of *Connor et al., (1994)*. The model further assumes that contaminants and EA's travel at the same transport rate, i.e. retardation is negligible. The validity of this assumption was shown by *Borden et al., (1986)* for oxygen and some hydrocarbon, but not for other EA's. *Newell et al., (1996)* reports that the assumption holds for other EAs and retardation factors  $R\leq6$.
 
 Starting point of the model is calculating the quantity of contaminant that can be consumed through biodegradation with all present EA's based on their global concentrations. This quantity is called the *biodegradation capacity* $BC$. Details on the calculation of $BC$ are given below. $BC$ is a lumped value that reflects the potential contaminant mass removal of available EAs through all biodegradation reactions, including aerobic and anaerobic reactions during transport.
 
-In a second step, the spatial concentration distribution is calculated by combining $BC$ with an analytical model of the solute transport equation (*mibitrans*, *anatrans*, *bioscreen*) for no decay.
+In a second step, the spatial concentration distribution is calculated by combining $BC$ with an analytical model of the solute transport equation for no decay.
 When
 
 $$
 \begin{equation}\tag{1}
-C(x, y, z, t) = \frac{C_s}{8} f(x,y,z,t)
+C(x, y, z, t) = \frac{C_s}{8} F(x,y,z,t)
 \end{equation}
 $$
 
@@ -65,13 +67,13 @@ $$
 \begin{equation}\tag{2}
 C_\mathrm{inst}(x, y, z, t)
 =
-\frac{(C_s + BC)}{8} f(x,y,z,t) - BC
+\frac{(C_s + BC)}{8} F(x,y,z,t) - BC
 \end{equation}
 $$
 
-Note that $C_s$ implies that source depletion as an option. For the bioscreen model, this reads e.g. $C_s = (C_0 + BC)\exp{\left( -\gamma_s \left( t-\frac{xR}{v}\right)\right)}$.
+Note that $C_s$ implies that source depletion is an option. For the Domenico-transport model (implemented in *BIOSCREEN and in the `Bioscreen` model class of *mibitrans*), this reads e.g. $C_s = (C_0 + BC)\exp{\left( -\gamma_s \left( t-\frac{xR}{v}\right)\right)}$.
 
-Eq. 2 for $C_\mathrm{inst}(x, y, z, t)$ shows that the source conditions are adapted by adding the biodegradation capacity $BC$. This reflects the source concentrations without any biodegradation. Consequently, the resulting transported and spatially distributed contaminant concentration is reduced with $BC$ over the entire domain. This reflects that calculated concentrations are reduced at every location and time by the capacity of biological activity to degrade contaminants, which is assumed to be constant.
+The source conditions in Eq. (2) are adapted by adding the biodegradation capacity $BC$. This corresponds to the source concentrations without any biodegradation. During transport, the spatially distributed contaminant concentration is reduced with $BC$ over the entire domain. This reflects the consumption of contaminants at every location and time by available electron acceptors.
 
 ---
 
@@ -88,7 +90,7 @@ BC =
 $$
 
 here $\bar C_j^\mathrm{upgradient}$ is the average upgradient concentrations and $C_j^\mathrm{source}$ is the minimum source concentration of electron acceptors $j=O_2, NO_3^-, SO_4^{2-}$. $\bar C_k^\mathrm{source}$ is the average source concentration of the metabolic by-products $k=Fe^{2+},CH_4$. 
-$UF_j$ and $UF_k$ are the utilization factors for each EA that were developed by *Wiedemeier et al., [1995]* based on the stoichiometric ratios of the reactions (see below).
+$UF_j$ and $UF_k$ are the utilization factors for each EA that were developed by *Wiedemeier et al., (1995)* based on the stoichiometric ratios of the reactions (see below).
 
 | EA / Byproduct | UF ($gm/gm$) |
 | -------------- |--------------|
@@ -104,7 +106,7 @@ BTEX utilization factors (UF) for redox reactions.
 
 ### Utilization Factors (UF)
 
-Utilization factors as derived by *Wiedemeier et al., [1995]* and used by *Bioscreen* with values given in previous Table are based on the degradation reactions, here exemplified for benzene:
+Utilization factors as derived by *Wiedemeier et al., (1995)* and used by *Bioscreen* with values given in previous Table are based on the degradation reactions, here exemplified for benzene:
 
 $$
 C_6H_6 + 7.5O_2 \to 6CO_2 + 3H_2O
@@ -134,7 +136,7 @@ Note that UFs are limited to reactions of EAs with BTEX constituents. When aimin
 
 ### Transport Model Implementation
 
-*BIOSCREEN* calculates contaminant concentrations for the *instantaneous reaction model* by modifying the analytical model of *Domenico*, [1987] (same equation as the `Bioscreen` Model Class in the `mibitrans`) without decay ($\mu = 0$, thus $P = 1$) as follows:
+*BIOSCREEN* calculates contaminant concentrations for the *instantaneous reaction model* by modifying the analytical model of *Domenico, (1987)* (same equation as the `Bioscreen` Model Class in the *mibitrans*) without decay ($\mu = 0$, thus $P = 1$) as follows:
 
 $$
 \begin{aligned}
@@ -183,7 +185,7 @@ C(x, y, t)
 \end{aligned}
 $$
 
-Here, $BC_n$ indicates that for a model with multiple source zones, the biodegradation capacity is only added to the outermost source zone. These adaptation are the same for the *anatrans* and *mibitrans* equations.
+Here, $BC_n$ indicates that for a model with multiple source zones, the biodegradation capacity is only added to the outermost source zone. 
 
 ---
 
@@ -210,24 +212,24 @@ $$
 
 ## Minor Errors in *BIOSCREEN*
 
-During the setup of `mibitrans`, *BIOSCREEN* has been thoroughly tested. It was found to be host to a minor erroneous calculation for the instant reaction model. *BIOSCREEN* uses calculations from the *no decay model* and corrects them for the different source decay coefficient and source zone concentrations. However, in these corrections, the wrong source decay coefficient is used, resulting in an underestimation of modelled biodegradation. The size of the error is determined by choice of parameters relating to source decay and biodegradation capacity.
+During the setup of *mibitrans*, *BIOSCREEN* has been thoroughly tested. It was found to be host to a minor erroneous calculation for the instant reaction model. *BIOSCREEN* uses calculations from the *no decay model* and corrects them for the different source decay coefficient and source zone concentrations. However, in these corrections, the wrong source decay coefficient is used, resulting in an underestimation of modelled biodegradation. The size of the error is determined by choice of parameters relating to source decay and biodegradation capacity.
 
 
 ---
 
 ## References
 
-Borden, R. C., and P. B. Bedient, *Transport of dissolved hydrocarbons influenced by oxygen-limited biodegradation: 1. Theoretical development*, Water Resources Research, 22 (13), 1973–1982, doi:10.1029/WR022i013p01973, 1986.
+[Borden, R. C., and P. B. Bedient, *Transport of dissolved hydrocarbons influenced by oxygen-limited biodegradation: 1. Theoretical development*, Water Resources Research, 22 (13), 1973–1982. 1986](https://doi.org/doi:10.1029/WR022i013p01973)
 
 Connor, J., C. Newell, J. Nevin, and H. Rifai, *Guidelines for use of groundwater spreadsheet models in risk-based corrective action design*, Tech. rep., National Ground Water Association, Proceedings of the Petroleum Hydrocarbons and Organic Chemicals in Ground Water Conference, Houston, Texas, 1994.
 
-[Domenico, P., An analytical model for multidimensional transport of a decaying contaminant species, Journal of Hydrology, 91, 49–58, doi:10.1016/0022-1694(87)90127-2, 1987.] (https://doi.org/10.1016/0022-1694(87)90127-2)
+[Domenico, P., An analytical model for multidimensional transport of a decaying contaminant species, Journal of Hydrology, 91, 49–58, 1987.] (https://doi.org/10.1016/0022-1694(87)90127-2)
 
 [Newell, C. J., R. K. Mcleod, J. R. Gonzales, and J. T. Wilson, BIOSCREEN natural attenuation decision support system user’s manual version 1.3, Tech. rep., U.S. EPA, 1996.](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1007K50.TXT)
 
 [Newell, C. J., R. K. McLeod, and J. R. Gonzales, BIOSCREEN natural attenuation decision support system version 1.4 revisions, Tech. rep., U.S. EPA, 1997.](https://d3pcsg2wjq9izr.cloudfront.net/files/6377/download/651291/0-3.pdf)
 
-Rifai, H. S., and P. B. Bedient, *Comparison of biodegradation kinetics with an instantaneous reaction model for groundwater*, Water Resources Research, 26 (4), 637–645, doi:10.1029/WR026i004p00637, 1990
+[Rifai, H. S., and P. B. Bedient, *Comparison of biodegradation kinetics with an instantaneous reaction model for groundwater*, Water Resources Research, 26 (4), 637–645, 1990](https://doi.org/10.1029/WR026i004p00637)
 
 [West, M. R., B. H. Kueper, and M. J. Ungs, On the use and error of approximation in the Domenico (1987) solution, Groundwater, 45 (2), 126–135, 2007](https://doi.org/10.1111/j.1745-6584.2006.00280.x)
 

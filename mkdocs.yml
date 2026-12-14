@@ -10,22 +10,22 @@ copyright: Copyright &copy; 2026 Alraune Zech, Jorrit Bakker, Robin Richardson, 
 nav:
   - Home: index.md
   - Introduction: introduction/introduction.md
-  - Getting Started: examples/basic_use_of_mibitrans.ipynb
-  - Background:
+  - Getting Started: 
+    - Basic Use: examples/basic_use_of_mibitrans.ipynb
+    - Parameter Overview: implementation/parameters.md
+  - Background & Implementation:
     - Reactive Transport Theory: background/transporttheory.md
     - Transport Model Implementations: background/modelsetup.md
     - Core-fringe Degradation: background/core-fringe.md
     - Mass Balance: background/massbalance.md
     - Chain Decay: background/chaindecay.md
+    - Software Architecture and Management: implementation/implementation.md
     - BIOSCREEN: background/bioscreen.md
-  - Implementation: 
-    - Implementation: implementation/implementation.md
-    - Example Data: implementation/exampledata.md
-    - Parameter Overview: implementation/parameters.md
   - Examples & Benchmarking:
+    - Example Data: implementation/exampledata.md
     - Bemidji Oil Pipeline Burst: examples/example_bemidji.ipynb
     - Keesler Air-Force Base: examples/example_keesler.ipynb
-    - Ghent fieldsite: examples/example_ghent.ipynb
+    - Ghent Site: examples/example_ghent.ipynb
     - Comparison with BIOSCREEN: examples/benchmarking_BIOSCREEN.ipynb
     - Comparison with BIOCHLOR: examples/benchmarking_BIOCHLOR.ipynb
     - Comparison Mibitrans with Anatrans: examples/example_mibitrans_anatrans.ipynb

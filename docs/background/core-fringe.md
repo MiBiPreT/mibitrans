@@ -18,7 +18,7 @@ The idea of fringe-degradation in transport models goes back to *Borden and Bedi
 
 ---
 
-## Fringe-degradation
+## Fringe Degradation
 
 ### Concept
 
@@ -49,7 +49,7 @@ This conceptual model comes with several assumptions:
 
 ---
 
-## Core-fringe degradation
+## Core-Fringe Degradation
 
 The same concept of superposition is applied to construct the concentration of the contaminants (ED) after core-fringe degradation. The difference from Eq. (1) is that we do not use the total concentration of ED invariant to degradation, but the ED concentration subject to core degradation, i.e., with linear decay: 
 
@@ -232,7 +232,7 @@ The outlined approach as implemented in *mibitrans* is similar to the concept of
 
 ---
 
-## Source superposition
+## Combination with Source Superposition
 
 We apply core-fringe degradation in *mibitrans* in combination with adapted source conditions, including source depletion and source superposition. All these adaptations to the transport setting are based on the principle of superposition. Mathematically, the construction of all concentrations are linear operations. As such, we consider it valid to to combine these methods although a formal mathematical evidence is lacking (in literature). The same argumentation is adopted in the paper of *Gutierrez-Neri et al. (2009)* referring to the extension of their work to different source conditions such as source depletion and pulse-injection.
 

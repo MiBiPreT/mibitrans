@@ -1,4 +1,4 @@
-# Implementation
+# Software Architecture and Management
 
 
 ## Architecture
@@ -45,8 +45,5 @@ The package has extensive documentation, for both users and developers, which is
 
 ---
 
-## Transport Model Implementations
-
-Find the specific equations implemented in the section *Background/Transport Model Setup*
 
 

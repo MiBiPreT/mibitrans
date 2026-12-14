@@ -11,18 +11,18 @@ nav:
   - Home: index.md
   - Introduction: introduction/introduction.md
   - Getting Started: 
-    - Basic Use: examples/basic_use_of_mibitrans.ipynb
-    - Parameter Overview: implementation/parameters.md
+    - Basic Use: getting_started/basic_use_of_mibitrans.ipynb
+    - Parameter Overview: getting_started/parameters.md
   - Background & Implementation:
     - Reactive Transport Theory: background/transporttheory.md
     - Transport Model Implementations: background/modelsetup.md
     - Core-fringe Degradation: background/core-fringe.md
     - Mass Balance: background/massbalance.md
     - Chain Decay: background/chaindecay.md
-    - Software Architecture and Management: implementation/implementation.md
+    - Software Architecture and Management: background/implementation.md
     - BIOSCREEN: background/bioscreen.md
   - Examples & Benchmarking:
-    - Example Data: implementation/exampledata.md
+    - Example Data: examples/exampledata.md
     - Bemidji Oil Pipeline Burst: examples/example_bemidji.ipynb
     - Keesler Air-Force Base: examples/example_keesler.ipynb
     - Ghent Site: examples/example_ghent.ipynb

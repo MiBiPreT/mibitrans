@@ -5,7 +5,7 @@
 
 The code is structured in a modular fashion to ensure easy extension of functionality by the (future) development team as well as outside collaborators. To stimulate embedding in the scientific community, users are encouraged to report bugs and suggest extensions and issues on the GitHub issue tracker, or even self-implemented features, through pull requests.
 
-![Overview of `mibitrans` package structure and functionalities.](../assets/mibitrans_schematics_structure.svg)
+![Overview of `mibitrans` package structure and functionalities.](../assets/mibitrans_schematics_v2.svg)
 
 The general structure follows the split between input (data module), process control (transport module), and output (visualize module). Input data follows in sorting the related processes: hydrological/aquifer parameters, attenuation parameters, source parameters, and model specific parameters. 
 

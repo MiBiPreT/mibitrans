@@ -8,7 +8,7 @@
 - the `Anatrans` solution reflecting the *Integral Approximation*
 - the `Bioscreen` solution implementing the *Domenico, [1987]* model as implemented in *BIOSCREEN* *[Newell et al, 1996]*
 
-Each solution provides contaminant concentrations in space and time for the boundary conditions outlined in the *Reactive Transport Theory* section. Specifically, each of the solutions (`Mibitrans`, `Anatrans`, `Bioscreen`) is implemented as model class with a base functionality reflecting the transport of contaminants from a planar source of a single constant concentrations with degradation being described by linear decay.
+Each solution provides contaminant concentrations in space and time for the boundary conditions outlined in the *Reactive Transport Theory* section. Specifically, each of the solutions (`Mibitrans`, `Anatrans`, `Bioscreen`) is implemented as model class with a base functionality reflecting the transport of contaminants from a planar source of a single constant concentration with degradation being described by linear decay.
 
 Furthermore, all three implemented models are extended to account for:
 

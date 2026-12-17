@@ -10,7 +10,8 @@ copyright: Copyright &copy; 2026 Alraune Zech, Jorrit Bakker, Robin Richardson, 
 nav:
   - Home: index.md
   - Introduction: introduction/introduction.md
-  - Getting Started: 
+  - Using mibitrans:
+    - Getting Started: getting_started/getting_started.ipynb  
     - Basic Use: getting_started/basic_use_of_mibitrans.ipynb
     - Parameter Overview: getting_started/parameters.md
   - Background & Implementation:

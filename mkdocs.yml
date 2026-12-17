@@ -12,7 +12,7 @@ nav:
   - Introduction: introduction/introduction.md
   - Using mibitrans:
     - Getting Started: getting_started/getting_started.ipynb  
-    - Basic Use: getting_started/basic_use_of_mibitrans.ipynb
+    - All the Features: getting_started/basic_use_of_mibitrans.ipynb
     - Parameter Overview: getting_started/parameters.md
   - Background & Implementation:
     - Reactive Transport Theory: background/transporttheory.md

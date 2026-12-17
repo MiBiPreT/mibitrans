@@ -13,6 +13,7 @@
 Version 1.4 provides the option to calculate mass balances of the plume and the source. *BIOSCREEN* comes with two sets of example data.
 
 *BIOSCREEN* is implemented in Excel, and provides a graphical interface. The latest version is *BIOSCREEN* 1.4. It was released to be compatible with Microsoft Excel 5.0. Analysis is performed using macro scripts and cellular calculations. Calculations inside the Excel sheets are hidden in the background, and give insight into the actual calculations behind the model.
+*BIOSCREEN* is implemented in Excel, and provides a graphical interface. The latest version is *BIOSCREEN* 1.4. It was released to be compatible with Microsoft Excel 5.0. Analysis is performed using macro scripts and cellular calculations. Calculations inside the Excel sheets are hidden in the background, and give insight into the actual calculations behind the model. It provides the option to calculate mass balances of the plume and the source, and comes with two sets of example data.
 The spatial resolution of the plume is fixed to 11 steps over the plume length and 5 steps lateral to the plume. Temporal resolution is fixed to 10 time steps. This resolution is relative to the set model extent and time. *BIOSCREEN* only evaluates the solution z=0 and does not provide a vertically resolved solution.
 
 ---

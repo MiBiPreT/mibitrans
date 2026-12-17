@@ -8,7 +8,7 @@ In biodegradation reactions of petroleum-hydrocarbons, the contaminants act as e
 
 Processes such as aerobic respiration, denitrification, and sulphate reduction are reflected through reactions taking place at the plume fringes. Within the plume, electron acceptors such as oxygen and nitrate are quickly consumed. Supply of electron acceptors from background groundwater into the plume is limited by dispersion at the plume fringes.
 
-Plume core degradation is the result of anaerobic processes involving manganese reduction, iron reduction sulphate reduction and methanogenesis. Electron acceptors for these processes are available for overall plume degradation, but reactions are generally slow. 
+Plume core degradation is the result of anaerobic processes involving manganese reduction, iron reduction, sulphate reduction and methanogenesis. Electron acceptors for these processes are available for overall plume degradation, but reactions are generally slow. 
 
 Both degradation processes can be included to a reactive transport model using different mathematical approaches. Core degradation can be reflected through linear decay. Mathematically, the process is directly included in the ADE formulation and the magnitude of the decay is controlled by the decay rate $\mu$. Fringe-degradation can be included through superposition of the solution of the ADE (details specified below).
 

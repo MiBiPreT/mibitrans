@@ -227,7 +227,7 @@ During the setup of *mibitrans*, *BIOSCREEN* has been thoroughly tested. It was 
 
 Connor, J., C. Newell, J. Nevin, and H. Rifai, *Guidelines for use of groundwater spreadsheet models in risk-based corrective action design*, Tech. rep., National Ground Water Association, Proceedings of the Petroleum Hydrocarbons and Organic Chemicals in Ground Water Conference, Houston, Texas, 1994.
 
-[Domenico, P., An analytical model for multidimensional transport of a decaying contaminant species, Journal of Hydrology, 91, 49–58, 1987.] (https://doi.org/10.1016/0022-1694(87)90127-2)
+[Domenico, P., An analytical model for multidimensional transport of a decaying contaminant species, Journal of Hydrology, 91, 49–58, 1987.](https://doi.org/10.1016/0022-1694(87)90127-2)
 
 [Newell, C. J., R. K. Mcleod, J. R. Gonzales, and J. T. Wilson, BIOSCREEN natural attenuation decision support system user’s manual version 1.3, Tech. rep., U.S. EPA, 1996.](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1007K50.TXT)
 

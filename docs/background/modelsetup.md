@@ -15,6 +15,7 @@ Furthermore, all three implemented models are extended to account for:
 * Core-fringe-degradation
 * Source superposition
 * Source depletion
+* Chain decay
 
 Each transport solution can thus also provide contaminant concentrations in time and space under changing source conditions and different degradation processes. The concepts of the two source adaptations are outlined here below, while the concepts of  core-fringe-degradation and chain decay are outlined in separate sections. Further below, the specific equations of the transport solutions as implemented in `mibitrans` are provided. 
 

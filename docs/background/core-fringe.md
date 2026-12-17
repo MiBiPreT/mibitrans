@@ -215,8 +215,6 @@ Running *mibitrans* with (core-)fringe degradation for each of the model classes
 - an array of EA stoichiometric ratios $\Phi_{EA:ED}$, $i=1,\ldots,n$
 - the ED molecular weight $M_{w,ED}$
 
-Default input values in *mibitrans* for the EA-related parameters are those for BTEX degradation with oxygen, nitrate and sulfate (see Table above) as well as the known molecular weights of the reactants. 
-
 The transformed EA concentration $C_\mathrm{EA,f}(x,y,z,t)$ is calculated, alongside the ED post-degradation concentration, using $C^0_{EA,f}$ and one of the transport solutions of the model classes. The actual EA concentration distribution $C_\mathrm{EA}(x,y,z,t)$ after back-transformation is given by:
 
 $$
@@ -225,16 +223,18 @@ C_\mathrm{EA}(x,y,z,t) = C_\mathrm{EA,f}(x,y,z,t) \cdot \frac{C^0_{EA,f}}{\sum_{
 \end{equation}
 $$
 
-The outlined approach as implemented in *mibitrans* is similar to the concept of *Biodegradation Capacity* used in BIOSCREEN with $f$ corresponding to the *Utilization Factor*. While *BIOSCREEN* uses the degradation by iron-reduction and methanogenesis in the *Instantaneous Reaction Model* (corresponding to fringe-degradation), *mibitrans* only takes oxygen, nitrate, and sulfate as default EAs for fringe-degradation.
- *Gutierrez-Neri et al, (2009)* uses a different procedure to create stoichiometrically identical EA and ED concentrations. They convert both concentrations to $mol \;e^- /L$. 
- 
+Note, that *Gutierrez-Neri et al, (2009)* uses a different procedure to create stoichiometrically identical EA and ED concentrations. They convert both concentrations to $mol e^- /L$.
 
+The outlined approach as implemented in *mibitrans* has similarities but is more general than the concept of *Biodegradation Capacity* implemented in BIOSCREEN.  What we define as $f$ corresponds to the *Utilization Factor* in BIOSCREEN. BIOSCREEN uses oxygen, nitrate, sulfate, iron-reduction and methanogenesis as default EAs in BTEX degradation in the *Instantaneous Reaction Model* (corresponding to fringe-degradation).
+
+There are no default input values in *mibitrans* for the EA-related parameters. The values for BTEX degradation with oxygen, nitrate and sulfate as well as the known molecular weights of the reactants are listed in the table above. But users can enter parameters for iron reduction and methanogenesis or any other reaction as well. The choice of appropriate reactants for fringe degradation depends on the circumstances.
 
 ---
 
 ## Combination with Source Superposition
 
-We apply core-fringe degradation in *mibitrans* in combination with adapted source conditions, including source depletion and source superposition. All these adaptations to the transport setting are based on the principle of superposition. Mathematically, the construction of all concentrations are linear operations. As such, we consider it valid to to combine these methods although a formal mathematical evidence is lacking (in literature). The same argumentation is adopted in the paper of *Gutierrez-Neri et al. (2009)* referring to the extension of their work to different source conditions such as source depletion and pulse-injection.
+We apply core-fringe degradation in *mibitrans* in combination with adapted source conditions, including source depletion and source superposition. All these adaptations to the transport setting are based on the principle of superposition. Mathematically, the construction of all concentrations are linear operations. As such, we consider it valid to combine these methods although a formal mathematical evidence is lacking (in literature). The same argumentation is adopted in the paper of *Gutierrez-Neri et al. (2009)* referring to the extension of their work to different source conditions such as source depletion and pulse-injection.
+It might deserve more attention to study the physical implication of the combined approach, to which extend is it valid and meaningful to combine core-fringe degradation with source superpostion.
 
 ---
 

@@ -32,7 +32,7 @@ $$
 \end{equation}
 $$
 
-Here, $C_\mathrm{EA}^T$ and $C_\mathrm{ED}^T $ are total concentrations of EA and ED prior to degradation. The formulation $C_\mathrm{EA,f}^T = \frac{C_\mathrm{EA}^T}{f}$ expresses the concentration of EA as the amount of electron donor it is capable of degrading. Specifically, $f$ captures how many $mol$ of ED can be degraded with $1 mol$ of EA depending on the reaction stoichiometry and molecular weight ratios. Find details in the subsection *Biodegradation stoichiometry* below.
+Here, $C_\mathrm{EA}^T$ and $C_\mathrm{ED}^T $ are total concentrations of EA and ED prior to degradation. The formulation $C_\mathrm{EA,f}^T = \frac{C_\mathrm{EA}^T}{f}$ expresses the concentration of EA as the amount of electron donor it is capable of degrading. Specifically, $f$ captures how many $g$ of ED can be degraded with $1 g$ of EA depending on the reaction stoichiometry and molecular weight ratios. Find details in the subsection *Biodegradation stoichiometry* below.
 
 Both concentrations can be determined from solving the non-reactive ADE, i.e. using one of the three transport model classed implemented in *mibitrans* (section *Reactive Transport Theory*). The formulation ensures non-negative concentrations as $C_\mathrm{ED} = 0$ in case of abundant EA concentrations.
 

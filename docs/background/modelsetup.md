@@ -24,7 +24,7 @@ Each transport solution can thus also provide contaminant concentrations in time
 
 Source geometry of PHC contamination after spill events typically shows a spatially extended source zone where concentrations decrease towards the margins. This effect can be accounted for in analytical modeling making use of the concept of source superposition. 
 
-The source is split into $n$ zones of width $2Y_i$ and source concentration $C_{0,i}$ with $i$ representing the zone index. Specifically, the spatially extended source patch located at $x=0$ and $-Y \lt y \lt Y$ is split into $n$ symmetric source zones in $y$-direction, where each source zone $i$ has a width $2Y_i$ (centered around $y=0$) and a source strength $C_i$. The values of $C_i$ are assumed to gradually decrease. Consequently $\sum_i Y_i = Y$.
+The source is split into $n$ zones of width $2Y_i$ and source concentration $C_{0,i}$ with $i$ representing the zone index. Specifically, the spatially extended source patch located at $x=0$ and $-Y \lt y \lt Y$ is split into $n$ symmetric source zones in $y$-direction, where each source zone $i$ has a width $2Y_i$ (centered around $y=0$) and a source strength $C_i$. The values of $C_i$ are assumed to decrease toward the plume fringes. Consequently $\sum_i Y_i = Y$.
 
 We deliberately chose the source width and source thickness to be $2Y$ and $2Z$ centered around $y=0$ and $z=0$, respectively. This is different from other source boundary definitions (using source dimensions of $Y/2 \lt y \lt Y/2$) often found in respective literature.
 

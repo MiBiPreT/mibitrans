@@ -17,7 +17,13 @@ Transport of contaminants is solved analytically with a choice of 3 model option
 
 Transport models are implemented as classes, each inheriting base functionality, such as data input and results handling. This setup allows to simply define other transport model solutions, as we show in the discussion section. 
 
-Currently, two options for modeling contaminant degradation are available: (i) linear decay and (ii) instant reaction (section **Background/Instant Reactin Model**). Standard degradation process is linear decay. The case of no decay is naturally included in this model implementation using a zero decay rate or half life time. The handling of degradation options is also implemented at transport parent class level. Both degradation options are thus available for each of the implemented transport classes.
+Multiple options for modeling contaminant degradation are available:
+* Core degradation (linear decay)
+* Fringe degradation (and the equivalent instant reaction for the `Bioscreen` model class)
+* Combined core-fringe degradation  (section **Background/Core-fringe Degradation**). 
+* Chain decay (section **Background/Chain Decay**)
+
+The case of no decay is naturally included in this model implementation as default when providing no degradation parameters, or by using a zero decay rate or half life time. The handling of degradation options is implemented at transport parent class level. All degradation options (with the exception of instant reaction, only available for `Bioscreen`) are thus available for each of the implemented transport classes.
 
 A broad range of visualization options is implemented within the package. This does not only include display of calculated concentrations in various forms, but also visualization of the source settings. Examples will be provided for each visualization option in the following sections.
 

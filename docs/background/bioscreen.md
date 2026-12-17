@@ -30,7 +30,7 @@ Specifically, the *Domenico*-model takes the following assumption on initial and
 * The contaminant is released to the aquifer within a source plane of width $Y$, height $Z$, located at $x=0$ and centered at $y=0$ and $z=0$, so the center of plume is always located along the $x$-axis.
 * The input of contaminant at the source is constant over time with an amount of $C_0$ that does not change over time. Specifically, it assumes that the source is not subject to depletion or internal decay/degradation that reduced source concentrations.
 
-*BIOSCREEN* does not directly use the Domenico model, but an extension regarding source handling and retardation. For the cases of linear decay of the contaminant (and the case of no decay), a source decay term is included that accounts for reduction/depletion of the input concentration from the source in the form.
+*BIOSCREEN* does not directly use the Domenico model, but an extension regarding source handling. For the cases of linear decay of the contaminant (and the case of no decay), a source decay term is included that accounts for reduction/depletion of the input concentration from the source in the form.
 
 *BIOSCREEN* uses a superposition approach in combination with the *Domenico-model* to model instantaneous aerobic and anaerobic reactions in groundwater, based on available concentrations of electron acceptors (EAs). They argue that the comparison to more complex models resolving the processes shows good agreement (within the range of assumptions) justifying the use of this heuristic approach for reactive transport modelling. This *Instant Reaction Model* approach can be understood as a different formulation of the fringe-degradation approach. 
 

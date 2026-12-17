@@ -40,10 +40,10 @@ Both concentrations can be determined from solving the non-reactive ADE, i.e. us
 
 This conceptual model comes with several assumptions:
 
-- reaction between the EA and ED is rapid compared to the groundwater flow velocity
-- velocity fields and transport coefficients, especially retardation are the same for ED and EA
-- in the presence of multiple EA species, there is no preference in the order of EA consumptions
-- in the presence of multiple ED (and EA), there is no preference for a specific pair of ED and EA
+- Reaction between the EA and ED is rapid compared to the groundwater flow velocity.
+- Velocity fields and transport coefficients, especially retardation are the same for ED and EA.
+- In the presence of multiple EA species, there is no preference in the order of EA consumptions.
+- In the presence of multiple ED (and EA), there is no preference for a specific pair of ED and EA.
 
 *Koussis et al. (2003)* investigated the validity of the fringe-degradation concept (*instantaneous reaction*), through theoretical analysis and numerical modelling. They concluded that it is generally valid except near the source zone or during initial plume development. The analysis of *Ham et al. (2004)* highlighted further boundary values and limitations of the approach: for the derivation of the solution, continuous injection is assumed at the origin $C(x=0,y=0) = C_0$. The solution is constructed for steady state plumes. For transient cases, the approach is only formally valid where the retardation factor of the ED is equal to that of the EA. 
 

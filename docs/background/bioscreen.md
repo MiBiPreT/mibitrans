@@ -29,6 +29,9 @@ Specifically, the *Domenico*-model takes the following assumption on initial and
 * The contaminant decays continuously at a rate of $\lambda$ (independent of position).
 * There is no adsorption/retardation of the contaminant.
 * The contaminant is released to the aquifer within a source plane of width $Y$, height $Z$, located at $x=0$ and centered at $y=0$ and $z=0$, so the center of plume is always located along the $x$-axis.
+* Flow is uniform in $x$ direction with constant velocity $v$.
+* The contaminant decays continuously at a rate of $\lambda$ (independent of position).
+* The contaminant is released to the aquifer within a source plane of width $Y$, height $Z$, located at $x=0$ and centered at $y=0$ and $z=0$, so the center of plume is always located along the $x$-axis.
 * The input of contaminant at the source is constant over time with an amount of $C_0$ that does not change over time. Specifically, it assumes that the source is not subject to depletion or internal decay/degradation that reduced source concentrations.
 
 *BIOSCREEN* does not directly use the Domenico model, but an extension regarding source handling. For the cases of linear decay of the contaminant (and the case of no decay), a source decay term is included that accounts for reduction/depletion of the input concentration from the source in the form.

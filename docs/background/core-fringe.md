@@ -142,7 +142,7 @@ where we made use of the total concentration of ED (Eq. 4). For $f=1$, Eq. (12) 
 
 ## Biodegradation stoichiometry
 
-In biodegradation reactions of hydrocarbons reaction stoichiometry is hardly ever 1:1. Fringe degradation reactions typically include multiple ED (such as BTEX) and the three EAs oxygen, nitrate and sulfate. 
+In biodegradation reactions of hydrocarbons reaction stoichiometry is hardly ever 1:1. Fringe degradation reactions typically include multiple ED (such as BTEX) and the multiple EAs (such as oxygen, nitrate and sulfate). 
 
 As an example we list here the fringe-degradation reactions of benzene:
 

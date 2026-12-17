@@ -217,7 +217,7 @@ Running *mibitrans* with (core-)fringe degradation for each of the model classes
 
 Default input values in *mibitrans* for the EA-related parameters are those for BTEX degradation with oxygen, nitrate and sulfate (see Table above) as well as the known molecular weights of the reactants. 
 
-The transformed EA concentration $C_\mathrm{EA,f}(x,y,z,t)$ is calculated, alongside the ED post-degradation concentration, using $C^0_{EA,f}$ and one of the transport solutions of the model classes. The actual EA concentration distribution $C_\mathrm{EA}(x,y,z,t)$ results after back-transformation:
+The transformed EA concentration $C_\mathrm{EA,f}(x,y,z,t)$ is calculated, alongside the ED post-degradation concentration, using $C^0_{EA,f}$ and one of the transport solutions of the model classes. The actual EA concentration distribution $C_\mathrm{EA}(x,y,z,t)$ after back-transformation is given by:
 
 $$
 \begin{equation}\tag{19}

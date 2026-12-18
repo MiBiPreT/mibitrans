@@ -15,21 +15,21 @@
         <link rel="canonical" href="https://MiBiPreT.github.io/mibitrans/develop/background/transporttheory/">
       
       
-        <link rel="prev" href="../../introduction/introduction/">
+        <link rel="prev" href="../../getting_started/parameters/">
       
       
-        <link rel="next" href="../parameters/">
+        <link rel="next" href="../modelsetup/">
       
       
         
       
       
       <link rel="icon" href="../../assets/icon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>Transport Theory - mibitrans</title>
+        <title>Reactive Transport Theory - mibitrans</title>
       
     
     
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../assets/custom.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#transport-theory" class="md-skip">
+        <a href="#reactive-transport-theory" class="md-skip">
           Skip to content
         </a>
       
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Transport Theory
+              Reactive Transport Theory
             
           </span>
         </div>
@@ -275,6 +275,28 @@
   
   
   
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting_started/getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Using mibitrans
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -287,7 +309,7 @@
   
     
   
-  Background
+  Background & Implementation
 
         </a>
       </li>
@@ -303,35 +325,13 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../implementation/implementation/" class="md-tabs__link">
+        <a href="../../examples/exampledata/" class="md-tabs__link">
           
   
   
     
   
-  Implementation
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../examples/basic_use_of_mibitrans/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Examples
+  Examples & Benchmarking
 
         </a>
       </li>
@@ -482,8 +482,6 @@
       
   
   
-    
-  
   
   
     
@@ -492,6 +490,155 @@
         
       
         
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using mibitrans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using mibitrans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/basic_use_of_mibitrans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic use of all Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
       
         
       
@@ -523,17 +670,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Background
+    Background & Implementation
   
 
     
@@ -544,12 +691,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Background
+    Background & Implementation
   
 
           </label>
@@ -578,7 +725,7 @@
   <span class="md-ellipsis">
     
   
-    Transport Theory
+    Reactive Transport Theory
   
 
     
@@ -596,7 +743,7 @@
   <span class="md-ellipsis">
     
   
-    Transport Theory
+    Reactive Transport Theory
   
 
     
@@ -622,6 +769,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#definition-of-transport-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition of Transport Conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definition of Transport Conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#contaminant-transport-equation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -630,8 +789,7 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Contaminant Transport Equation">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#boundary-conditions" class="md-nav__link">
@@ -684,10 +842,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bioscreen-solution" class="md-nav__link">
+  <a href="#domenico-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bioscreen Solution
+        Domenico Model
       
     </span>
   </a>
@@ -726,34 +884,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../parameters/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Parameter Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../modelsetup/" class="md-nav__link">
         
   
@@ -761,63 +891,7 @@
   <span class="md-ellipsis">
     
   
-    Transport Model Setup
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../modelimplementations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Model implementations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../instantreaction/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instant Reaction Model
+    Transport Model Implementations
   
 
     
@@ -866,34 +940,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../chaindecay/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Chain Decay
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../massbalance/" class="md-nav__link">
         
   
@@ -922,6 +968,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../chaindecay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chain Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Architecture and Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../bioscreen/" class="md-nav__link">
         
   
@@ -930,127 +1032,6 @@
     
   
     BIOSCREEN
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Implementation
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Implementation
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../implementation/implementation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Implementation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../implementation/exampledata/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Example data
   
 
     
@@ -1119,7 +1100,7 @@
   <span class="md-ellipsis">
     
   
-    Examples
+    Examples & Benchmarking
   
 
     
@@ -1135,7 +1116,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Examples
+    Examples & Benchmarking
   
 
           </label>
@@ -1148,42 +1129,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/basic_use_of_mibitrans/" class="md-nav__link">
+      <a href="../../examples/exampledata/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Basic use of mibitrans
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../examples/animate_plume_plots/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Walkthrough animations
+    Example Data
   
 
     
@@ -1288,34 +1241,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/example_mibitrans_anatrans/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Exact solution versus untruncated solution
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../examples/benchmarking_BIOSCREEN/" class="md-nav__link">
         
   
@@ -1352,6 +1277,62 @@
     
   
     Benchmarking to BIOCHLOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/example_mibitrans_anatrans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exact solution versus untruncated solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/animate_plume_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animations
   
 
     
@@ -1607,6 +1588,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#definition-of-transport-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition of Transport Conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definition of Transport Conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#contaminant-transport-equation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1615,8 +1608,7 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Contaminant Transport Equation">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#boundary-conditions" class="md-nav__link">
@@ -1669,10 +1661,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bioscreen-solution" class="md-nav__link">
+  <a href="#domenico-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bioscreen Solution
+        Domenico Model
       
     </span>
   </a>
@@ -1715,9 +1707,10 @@
   
 
 
-<h1 id="transport-theory">Transport Theory</h1>
-<h2 id="contaminant-transport-equation">Contaminant Transport Equation</h2>
-<p>Transport of contaminants in the subsurface is modeled based on the three-dimensional advection–dispersion equation (ADE) with linear equilibrium adsorption for uniform flow in the <span class="arithmatex">\(x\)</span>-direction within a homogeneous isotropic porous medium:</p>
+<h1 id="reactive-transport-theory">Reactive Transport Theory</h1>
+<h2 id="definition-of-transport-conditions">Definition of Transport Conditions</h2>
+<h3 id="contaminant-transport-equation">Contaminant Transport Equation</h3>
+<p>Transport of degrading contaminants in the subsurface is modeled based on the three-dimensional advection–dispersion equation (ADE) with linear equilibrium adsorption for uniform flow in the <span class="arithmatex">\(x\)</span>-direction within a homogeneous isotropic porous medium:</p>
 <div class="arithmatex">\[
 \begin{equation}\tag{1}
 \begin{aligned}
@@ -1731,9 +1724,10 @@ R\frac{\partial C}{\partial t}
 \end{aligned}
 \end{equation}
 \]</div>
-<p>Here <span class="arithmatex">\(C(x,y,z,t)\)</span> is the contaminant concentration in space <span class="arithmatex">\((x \in [0,\infty],y \in [-\infty,\infty],z \in [-\infty,\infty])\)</span> and time <span class="arithmatex">\(t\geq 0\)</span>, <span class="arithmatex">\(R\)</span> is the linear equilibrium retardation factor, <span class="arithmatex">\(v\)</span> is the uniform groundwater velocity in <span class="arithmatex">\(x\)</span>-direction. <span class="arithmatex">\(r_{sinks} = -\mu C\)</span> represents a sink term as result to decay/degradation assuming linear decay at the rate  <span class="arithmatex">\(\mu\)</span>. Note that no decay is naturally included by <span class="arithmatex">\(\mu = 0\)</span>.</p>
-<p><span class="arithmatex">\(D_{x}\)</span>, <span class="arithmatex">\(D_{y}\)</span> and <span class="arithmatex">\(D_{y}\)</span> are the longitudinal, transverse horizontal and transverse vertical dispersion coefficients, respectively. Dispersion is modeled following the law of <em>Scheidegger, [1961]</em>, simplified to the main flow directions, with <span class="arithmatex">\(D_i = \alpha_i v\)</span> (<span class="arithmatex">\(i \in \{x,y,z\}\)</span>) where <span class="arithmatex">\(\alpha_x\)</span>, <span class="arithmatex">\(\alpha_y\)</span> and <span class="arithmatex">\(\alpha_z\)</span> represent longitudinal, transverse horizontal and transverse vertical dispersivity, respectively.</p>
-<hr />
+<p>Here <span class="arithmatex">\(C(x,y,z,t)\)</span> is the contaminant concentration in space <span class="arithmatex">\((x \in [0,\infty),y \in (-\infty,\infty),z \in (-\infty,\infty))\)</span> and time <span class="arithmatex">\(t\geq 0\)</span>, <span class="arithmatex">\(R\)</span> is the linear equilibrium retardation factor, <span class="arithmatex">\(v\)</span> is the uniform groundwater velocity in <span class="arithmatex">\(x\)</span>-direction. </p>
+<p>First order (bio-)degradation is modeled via the sink term <span class="arithmatex">\(-\mu C\)</span> where <span class="arithmatex">\(\mu\)</span> is the linear decay/first-order degradation rate. Note that no decay is naturally included by <span class="arithmatex">\(\mu = 0\)</span>.</p>
+<p><span class="arithmatex">\(D_{x}\)</span>, <span class="arithmatex">\(D_{y}\)</span> and <span class="arithmatex">\(D_{y}\)</span> are the longitudinal, transverse horizontal and transverse vertical dispersion coefficients, respectively. Dispersion is modeled following the law of <em>Scheidegger, (1961)</em>, simplified to the main flow directions, with <span class="arithmatex">\(D_i = \alpha_i v\)</span>; <span class="arithmatex">\(i \in \{x,y,z\}\)</span>  where <span class="arithmatex">\(\alpha_x\)</span>, <span class="arithmatex">\(\alpha_y\)</span> and <span class="arithmatex">\(\alpha_z\)</span> represent longitudinal, transverse horizontal and transverse vertical dispersivity, respectively.</p>
+<p>Find a tabular overview of all parameter used for transport modeling in <code>mibitrans</code> in section <em>Implementation/Parameter Overview</em>. </p>
 <h3 id="boundary-conditions">Boundary Conditions</h3>
 <p>The contaminant source is modeled as a continuous planar block located at <span class="arithmatex">\(x=0\)</span> with width <span class="arithmatex">\(2Y\)</span> and thickness <span class="arithmatex">\(2Z\)</span>:</p>
 <div class="arithmatex">\[
@@ -1741,36 +1735,37 @@ R\frac{\partial C}{\partial t}
 C(0, -Y \lt y \lt Y, -Z \lt z \lt Z; t) = C_s(t)
 \end{equation}
 \]</div>
-<p>Far-field condition:</p>
+<p>where <span class="arithmatex">\(C_s(t)\)</span> is the time-dependent source concentration. In a first instance, we focus on a non-depleting, continuous source of strength <span class="arithmatex">\(C_0\)</span>:</p>
 <div class="arithmatex">\[
-\begin{equation}\tag{3}
-\lim_{\sqrt{x^2+y^2+z^2}\to\infty} C(r,t) = 0
+\begin{equation} \tag{3}
+C_s(t) = C_0
 \end{equation}
 \]</div>
-<p>Zero-gradient conditions at infinity:</p>
+<p>Boundary conditions in the far-field are:</p>
 <div class="arithmatex">\[
 \begin{equation}\tag{4}
+\lim_{r\to\infty} C(r=\sqrt{x^2+y^2+z^2},t) = 0
+\end{equation}
+\]</div>
+<p>and:</p>
+<div class="arithmatex">\[
+\begin{equation}\tag{5}
 \frac{\partial C}{\partial x} \to 0, \quad
 \frac{\partial C}{\partial y} \to 0, \quad
 \frac{\partial C}{\partial z} \to 0
 \end{equation}
 \]</div>
-<p>Initial condition:</p>
-<div class="arithmatex">\[
-\begin{equation} \tag{5}
-C(x,y,z,0)=0
-\end{equation}
-\]</div>
-<p>If no source depletion is assumed:</p>
+<p>Initial condition is a zero concentration outside the source zone:</p>
 <div class="arithmatex">\[
 \begin{equation} \tag{6}
-C_s(t) = C_0
+C(x,y,z,0)=0
 \end{equation}
 \]</div>
 <hr />
 <h2 id="solutions-to-the-transport-equation">Solutions to the Transport Equation</h2>
+<p>The transport Eq. (1) can be solved exactly under the specified initial and boundary conditions given in Eqs. (2-6).</p>
 <h3 id="exact-solution">Exact Solution</h3>
-<p><em>Wexler, [1992]</em> presented an exact analytical solution to the transport equation (ADE) under the given boundary conditions without adsorption and without source depletion. <em>West et al, [2007]</em> reports the solution including linear equilibrium adsorption with:</p>
+<p><em>Wexler, (1992)</em> was one of the first to present an exact analytical solution to Eq. (1) without adsorption and without source depletion. <em>West et al, (2007)</em> reports the solution to the transport setting under the given boundary conditions including linear equilibrium adsorption with:</p>
 <div class="arithmatex">\[
 \begin{equation}\tag{7}
 \begin{aligned}
@@ -1815,7 +1810,7 @@ d\tau
 \]</div>
 <p>with <span class="arithmatex">\(\tau\)</span> being the time integration variable and <span class="arithmatex">\(\operatorname{erf}\)</span> being the error-function. The solution requires numerical integration which can make its application in screening tools less attractive given the higher computational effort and duration of calculation.</p>
 <h3 id="integral-approximation">Integral Approximation</h3>
-<p>The exact solution of the ADE in Eq.7 can be simplified into a fully analytical form by splitting the effect of time on the different directions following the principle <span class="arithmatex">\(C(x,y,z,t)/C_0 = C(x,t)\cdot C(y,x)\cdot C(z,x)/C_0\)</span>. Specifically, we apply to Eq.7 the substitution <span class="arithmatex">\(\tau = x/v\)</span> (time traveled of advection front) in the error-function terms for the <span class="arithmatex">\(y\)</span> and <span class="arithmatex">\(z\)</span> directions. The remaining integral in <span class="arithmatex">\(\tau\)</span> in Eq.7 for the transport in <span class="arithmatex">\(x\)</span>-direction can be solved as e.g. shown by <em>Bear, [1979]</em>. The resulting approximate transport solution is:</p>
+<p>The exact solution of the ADE in Eq. (7) can be simplified into a fully analytical form by splitting the effect of time on the different directions following the principle <span class="arithmatex">\(C(x,y,z,t)/C_0 = C(x,t)\cdot C(y,x)\cdot C(z,x)/C_0\)</span>. Specifically, we apply the substitution <span class="arithmatex">\(\tau = x/v\)</span> (time traveled of advection front) in the error-function terms for the <span class="arithmatex">\(y\)</span>- and <span class="arithmatex">\(z\)</span>-directions of Eq. (7). The remaining integral in <span class="arithmatex">\(\tau\)</span> for the transport in <span class="arithmatex">\(x\)</span>-direction can be solved analytically as shown e.g. by <em>Bear, (1979)</em>. The resulting approximate transport solution is:</p>
 <div class="arithmatex">\[
 \begin{equation}\tag{8}
 \begin{aligned}
@@ -1869,10 +1864,9 @@ C(x,y,z,t)
 <div class="arithmatex">\[
 P = \sqrt{1 + \frac{4\mu R\alpha_x}{v}}
 \]</div>
-<p>The equation provides a closed-form analytical, but approximate solution to the ADE due to the assumptions made for dispersion in the transverse direction. It is thus interesting for screening tool given speed up of calculation, particularly when concentrations in transverse direction are of minor interest.</p>
-<h3 id="bioscreen-solution">Bioscreen Solution</h3>
-<p><em>Bioscreen</em> <em>[Newell et al, 1996, 1997]</em> makes use of the approximate analytical solution of <em>Domenico, [1987]</em> in various adaptions. Note that the Domenico-solution has not been derived mathematically rigorous as analytical solution of the ADE, but has been composed of analytical solutions for the individual processes.</p>
-<p>The equation of use in <em>Bioscreen</em> for the case of linear decay of the contaminant within the plume  is given by:</p>
+<p>The equation provides a closed-form analytical, but approximate solution to the ADE due to the assumptions made for dispersion in the transverse direction. It is interesting for screening tool given speed up of calculation, particularly when concentrations in transverse direction are of minor interest.</p>
+<h3 id="domenico-model">Domenico Model</h3>
+<p><em>Domenico, (1987)</em> presented a widely used model for the concentration distribution under the transport conditions specified in Eqs. (1)-(7). This solution has not been derived mathematically rigorous as analytical solution of the ADE, but has been composed of analytical solutions for the individual processes. The <em>Domenico, (1987)</em> model has been implemented in BIOSCREEN <em>(Newell et al, 1996, 1997)</em> for the case of linear decay alongside various adaptations. The fully analytical, but approximate model is given by:</p>
 <div class="arithmatex">\[
 \begin{equation}\tag{9}
 \begin{aligned}
@@ -1919,10 +1913,10 @@ C(x,y,z,t)
 <div class="arithmatex">\[
 P = \sqrt{1 + \frac{4\mu R\alpha_x}{v}}
 \]</div>
-<p>The <em>Bioscreen</em>-Equation is a simplification of the Integral Solution as it truncates the second term in the sum that describes transport in horizontal direction due to advection and dispersion. Truncating the horizontal transport term was presented by <em>Sauty, [1980]</em> in the context of the one-dimensional ADE with constant input. He showed that the approximation is close to the non-truncated solution for Peclet-numbers greater then 100, but deviates for Peclet numbers <span class="arithmatex">\(\lt 100\)</span> which becomes significant with reducing Peclet numbers. Given that macrodispersion due to aquifer heterogeneity can have significant effect the amount of dispersion, Peclet numbers of <span class="arithmatex">\(&gt;100\)</span> are not guaranteed in field situation, making the approximation questionable as also discussed by <em>West et al., [2007]</em>. Modern options of computation also make it unnecessary.</p>
+<p>The <em>Domenico, (1987)</em> model is a simplification of the Integral Solution as it truncates the second term in the sum that describes transport in horizontal direction due to advection and dispersion. Truncating the horizontal transport term was presented by <em>Sauty, (1980)</em> in the context of the one-dimensional ADE with constant input. <em>Sauty, (1980)</em> showed that the approximation is close to the non-truncated solution for Peclet-numbers greater than 100, but deviates for Peclet numbers smaller than <span class="arithmatex">\(100\)</span> which becomes significant with reducing Peclet numbers. Given that macrodispersion due to aquifer heterogeneity can have significant effect the amount of dispersion, Peclet numbers of larger than <span class="arithmatex">\(100\)</span> are not guaranteed in field situation, making the approximation questionable as also discussed by <em>West et al., (2007)</em>. Modern options of computation also make it unnecessary.</p>
 <hr />
 <h2 id="references">References</h2>
-<p>Bear, K., <em>Hydraulics of groundwater</em>, London ; New York :: McGraw-Hill International Book Co., 1979.</p>
+<p>Bear, K., <em>Hydraulics of groundwater</em>, London ; New York; McGraw-Hill International Book Co., 1979.</p>
 <p>Domenico, P. A., <em>An analytical model for multidimensional transport of a decaying contaminant species</em>, Journal of Hydrology, 91 (1), 49–58, doi:10.1016/0022-1694(87)90127-2, 1987.</p>
 <p>Newell, C. J., R. K. McLeod, and J. R. Gonzales, <em>BIOSCREEN Natural Attenuation Decision Support System User’s Manual Version 1.3</em>, Tech. Rep. EPA/600/R-96/087, US EPA, 1996.</p>
 <p>Newell, C. J., R. K. McLeod, and J. R. Gonzales, <em>BIOSCREEN Natural Attenuation Decision Support System Version 1.4 Revisions</em>, Tech. rep., US EPA, 1997.</p>

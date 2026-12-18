@@ -15,17 +15,17 @@
         <link rel="canonical" href="https://MiBiPreT.github.io/mibitrans/develop/background/core-fringe/">
       
       
-        <link rel="prev" href="../instantreaction/">
+        <link rel="prev" href="../modelsetup/">
       
       
-        <link rel="next" href="../chaindecay/">
+        <link rel="next" href="../massbalance/">
       
       
         
       
       
       <link rel="icon" href="../../assets/icon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../assets/custom.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#core-fringe-degradation-model" class="md-skip">
+        <a href="#core-fringe-degradation" class="md-skip">
           Skip to content
         </a>
       
@@ -275,6 +275,28 @@
   
   
   
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting_started/getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Using mibitrans
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -287,7 +309,7 @@
   
     
   
-  Background
+  Background & Implementation
 
         </a>
       </li>
@@ -303,35 +325,13 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../implementation/implementation/" class="md-tabs__link">
+        <a href="../../examples/exampledata/" class="md-tabs__link">
           
   
   
     
   
-  Implementation
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../examples/basic_use_of_mibitrans/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Examples
+  Examples & Benchmarking
 
         </a>
       </li>
@@ -482,8 +482,6 @@
       
   
   
-    
-  
   
   
     
@@ -492,6 +490,155 @@
         
       
         
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using mibitrans
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using mibitrans
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/basic_use_of_mibitrans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic use of all Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
       
         
       
@@ -523,17 +670,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Background
+    Background & Implementation
   
 
     
@@ -544,12 +691,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Background
+    Background & Implementation
   
 
           </label>
@@ -569,35 +716,7 @@
   <span class="md-ellipsis">
     
   
-    Transport Theory
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../parameters/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Parameter Overview
+    Reactive Transport Theory
   
 
     
@@ -625,63 +744,7 @@
   <span class="md-ellipsis">
     
   
-    Transport Model Setup
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../modelimplementations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Model implementations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../instantreaction/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instant Reaction Model
+    Transport Model Implementations
   
 
     
@@ -707,6 +770,8 @@
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
+      
+        
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
@@ -750,6 +815,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -758,18 +825,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-fringe-degradation-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Core-fringe degradation model
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Core-fringe degradation model">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#background" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -779,12 +834,24 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#analytical-solution-fringe-degradation" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#fringe-degradation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Analytical solution fringe degradation
+        Fringe Degradation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fringe Degradation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept
       
     </span>
   </a>
@@ -792,54 +859,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#combined-core-fringe-degradation" class="md-nav__link">
+  <a href="#assumptions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Combined core-fringe degradation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#biodegradation-stoichiometry" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Biodegradation stoichiometry
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#implementation-to-mibitrans" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Implementation to mibitrans
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#source-superposition" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        (Source) superposition
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sources
+        Assumptions
       
     </span>
   </a>
@@ -851,38 +874,99 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#core-fringe-degradation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core-Fringe Degradation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core-Fringe Degradation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implementation-in-mibitrans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation in mibitrans
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-for-bioscreen-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example for Bioscreen - model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#biodegradation-stoichiometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biodegradation stoichiometry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Biodegradation stoichiometry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implementation-in-mibitrans_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation in mibitrans
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#combination-with-source-superposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combination with Source Superposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../chaindecay/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Chain Decay
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -923,6 +1007,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../chaindecay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chain Decay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Architecture and Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../bioscreen/" class="md-nav__link">
         
   
@@ -931,127 +1071,6 @@
     
   
     BIOSCREEN
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Implementation
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Implementation
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../implementation/implementation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Implementation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../implementation/exampledata/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Example data
   
 
     
@@ -1120,7 +1139,7 @@
   <span class="md-ellipsis">
     
   
-    Examples
+    Examples & Benchmarking
   
 
     
@@ -1136,7 +1155,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Examples
+    Examples & Benchmarking
   
 
           </label>
@@ -1149,42 +1168,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/basic_use_of_mibitrans/" class="md-nav__link">
+      <a href="../../examples/exampledata/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Basic use of mibitrans
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../examples/animate_plume_plots/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Walkthrough animations
+    Example Data
   
 
     
@@ -1289,34 +1280,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/example_mibitrans_anatrans/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Exact solution versus untruncated solution
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../examples/benchmarking_BIOSCREEN/" class="md-nav__link">
         
   
@@ -1353,6 +1316,62 @@
     
   
     Benchmarking to BIOCHLOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/example_mibitrans_anatrans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exact solution versus untruncated solution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/animate_plume_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animations
   
 
     
@@ -1598,6 +1617,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1606,18 +1627,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-fringe-degradation-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Core-fringe degradation model
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Core-fringe degradation model">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#background" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1627,12 +1636,24 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#analytical-solution-fringe-degradation" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#fringe-degradation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Analytical solution fringe degradation
+        Fringe Degradation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fringe Degradation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept
       
     </span>
   </a>
@@ -1640,54 +1661,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#combined-core-fringe-degradation" class="md-nav__link">
+  <a href="#assumptions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Combined core-fringe degradation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#biodegradation-stoichiometry" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Biodegradation stoichiometry
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#implementation-to-mibitrans" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Implementation to mibitrans
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#source-superposition" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        (Source) superposition
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sources
+        Assumptions
       
     </span>
   </a>
@@ -1696,6 +1673,95 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-fringe-degradation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core-Fringe Degradation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Core-Fringe Degradation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implementation-in-mibitrans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation in mibitrans
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-for-bioscreen-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example for Bioscreen - model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#biodegradation-stoichiometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biodegradation stoichiometry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Biodegradation stoichiometry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implementation-in-mibitrans_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation in mibitrans
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#combination-with-source-superposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combination with Source Superposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1719,134 +1785,216 @@
   
 
 
-  <h1>Core-fringe Degradation</h1>
-
-<h2 id="core-fringe-degradation-model">Core-fringe degradation model</h2>
-<p>The concept of a combined core and fringe analytical degradation model is first introduced in Gutierrez-Neri et al. (2009).
-Distinction is made between processes happening at the plume fringes, and in the plume interior (core).</p>
-<h3 id="background">Background</h3>
-<p>Borden et al. (1986), uses a numerical model of the 2D-ADE for a non-degrading, non-reactive tracer to model transport of both electron acceptor (EA) and electron donor (ED). 
-Provided velocity field and transport coefficients are the same, a superposition method can be used to determine resulting concentration distribution of a degradation reaction between EA and ED. 
-Defined as <span class="arithmatex">\(C_{ED} = C_{ED}^T - \frac{C_{EA}^T}{f}\)</span>.
-Where <span class="arithmatex">\(C_{ED}\)</span> is the electron donor concentration after biodegradation, 
-<span class="arithmatex">\(C_{ED}^T\)</span> is the total (pre-biodegradation) electron donor concentration, 
-<span class="arithmatex">\(C_{EA}^T\)</span> is the total (pre-biodegradation) electron acceptor concentration 
-and f is the mass ratio of EA to ED consumed in the biodegradation reaction.
-This equation implies that <span class="arithmatex">\(1mol\)</span> of EA is responsible for degradation of <span class="arithmatex">\(1mol\)</span> ED.
-This is however not the case in most biodegradation reactions, in which case concentrations of ED and EA should be presented in the same stoichiometric units, which is elaborated upon in <code>Biodegradation stoichiometry</code> below.
-For simplicity going forward, assume a conceptual biodegradation reaction <span class="arithmatex">\(n_1 ED + n_2 EA \to n_3 P\)</span>, where <span class="arithmatex">\(n\)</span> is the stoichiometric coefficient and P is the degradation product, where <span class="arithmatex">\(n\)</span> is 1.</p>
-<p>In case of Borden et al. (1986) specifically, Oxygen was used as electron acceptor, but this method of superposition is only considerd valid if the reaction between the EA and ED is rapid compared to the groundwater flow velocity, where EA concentration is the only limiting factor.
-Under this assumption, the biodegradation reaction is considered as an &lsquo;instantaneous&rsquo; reaction, where EA and ED cannot co-exist.
-Furthermore, for multiple EA species, it is assumed that there is no preference in the order in which they occur.
-And that there is no preference for a specific pair of ED and EA.</p>
-<h3 id="analytical-solution-fringe-degradation">Analytical solution fringe degradation</h3>
-<p>This approach was included in the BIOPLUME software, and later as the instantaneous reaction model in BIOSCREEN, where the same principle was applied to an analytical solution.
-The paper of Koussis et al. (2003) investigates the validity of the instantaneous reaction model, by comparing it to a kinetic numerical model.
-Concluding that in general it is valid except near the source zone or during initial plume development.
-Though, no analytical derivation of this approach was published until the paper of Ham et al. (2004).
-Discussing the mathematical derivation is somewhat beyond the scope, but importantly, the analysis of Ham et al. (2004) also highlights further boundary values and limitations of the approach.
-For the derivation of the solution, continuous injection at the origin <span class="arithmatex">\((x, y) \to (0,0)\)</span> is assumed and <span class="arithmatex">\(t \to \infty\)</span>.
-Due to the latter boundary condition, the derived analytical equation is for steady state, and for determining the plume length.
-Later in the paper, considerations are discussed for a non-steady state plume. For transient cases, the approach only valid where the retardation factor of the ED is equal to that of the EA.
-Though, as the retardation factor only affects transient development of contaminant plume, this assumption is not required for the steady state solution (Ham et al., 2004).</p>
-<h3 id="combined-core-fringe-degradation">Combined core-fringe degradation</h3>
-<p>In the case that reaction rate is considered the limiting factor instead of the electron acceptor concentration, the assumption of an instant reaction no longer holds.
-Specifically for anaerobic degradation like interactions with metal oxides or fermentation, this can be the case, usually in the plume center, where oxygen is largely absent.
-These processes can then be approximated by first-order, linear decay.
-[<em>Claimed in this manner by Gutierrez-Neri et al. (2009), which cites Lovley et al., (1989), however, no support of this is present in that paper. Though, other literature does take this approach for anaerobic degradation as well</em>].
-Assumption for modelling the biodegradation as first-order decay is that reaction rate is indeed dependent on electron donor concentration, and that the electron acceptor does not deplete.
-The paper of Gutierrez-Neri et al. (2009) describes an analytical solution for the combination of core degradation and fringe degradation.
-In general, this solution looks like:
-$$ \tag{1}
-C_{ED}(x,y,z,t) = F_{ED}(x,y,z,t, C^0_{ED},\mu) - (C^0_{EA} - F_{EA}(x,y,z,t,C^0_{EA}))
-$$
-where <span class="arithmatex">\(F_{ED}\)</span> is a transport equation for a linearly decaying species with source concentration of <span class="arithmatex">\(C^0_{ED}\)</span> and degradation rate <span class="arithmatex">\(\mu\)</span>, 
-and <span class="arithmatex">\(F_{EA}\)</span> is that same transport equation for a conservative species with source concentration <span class="arithmatex">\(C^0_{EA}\)</span>.
-All other transport parameters are the same in <span class="arithmatex">\(F_{ED}\)</span> and <span class="arithmatex">\(F_{EA}\)</span>.
-For <span class="arithmatex">\(F\)</span>, Gutierrez-Neri et al. (2009) uses the solution of Domenico and Robbins (1985), with linear degradations as in Domenico (1987).
-Hunkeler et al. (2010) pointed out a few issues in the overall formulation of the core-fringe degradation equation, where eq.7 reads:</p>
-<p>$$ \tag{2}
-C_{ED}(x,y,t) = 
-\left{ 
-    \begin{array}{l}
-        0 \text{ for } C^T_{ED}\cdot \left(K(x,\mu) \cdot\frac{F_1(x,\mu,t)}{F_1(x,t)} + \frac{C^0_{EA}}{C^0_{ED}}\right) \leq C_{0,EA}&amp;\
-         C^T_{ED}\cdot \left(K(x,\mu) \cdot\frac{F_1(x,\mu,t)}{F_1(x,t)} + \frac{C^0_{EA}}{C^0_{ED}}\right) - C_{0,EA} \text{ elsewhere}
-    \end{array}
-\right}
-$$
-Where</p>
-<div class="arithmatex">\[\tag{3}
-C^T_{ED} = \frac{C^0_{ED}}{4}\cdot F_1(x,t) \cdot F_2(x,y)
+<h1 id="core-fringe-degradation">Core-fringe Degradation</h1>
+<h2 id="background">Background</h2>
+<p>Reactive behavior of contaminants in the context of biodegradation is typically divided into two categories depending on the location at which it occurs: in the plume interior (core) or at the plume fringe. </p>
+<p>In biodegradation reactions of petroleum-hydrocarbons, the contaminants act as electron donor (ED) and their consumtion requires availability of electron acceptors (EA), such as oxygen, nitrate, or iron (III).</p>
+<p>Processes such as aerobic respiration, denitrification, and sulphate reduction are reflected through reactions taking place at the plume fringes. Within the plume, electron acceptors such as oxygen and nitrate are quickly consumed. Supply of electron acceptors from background groundwater into the plume is limited by dispersion at the plume fringes.</p>
+<p>Plume core degradation is the result of anaerobic processes involving manganese reduction, iron reduction, sulphate reduction and methanogenesis. Electron acceptors for these processes are available for overall plume degradation, but reactions are generally slow. </p>
+<p>Both degradation processes can be included to a reactive transport model using different mathematical approaches. Core degradation can be reflected through linear decay. Mathematically, the process is directly included in the ADE formulation and the magnitude of the decay is controlled by the decay rate <span class="arithmatex">\(\mu\)</span>. Fringe-degradation can be included through superposition of the solution of the ADE (details specified below).</p>
+<p>The idea of fringe-degradation in transport models goes back to <em>Borden and Bedient (1986)</em>, who used a numerical model of the 2D-ADE and focussed on oxygen as EA <em>(Borden et al, 1986)</em>. The concept was included in the BIOPLUME software and later in the BIOSCREEN screening tool as the <em>instantaneous reaction</em> model. Though, no analytical derivation of the approach was published until the paper of <em>Ham et al. (2004)</em> who presented a solution for steady state plumes. </p>
+<p><em>Gutierrez-Neri et al., (2009)</em> first presented an analytical approach combining both reactive processes, core and fringe degradation, in contaminant plume modeling. <em>Hunkeler et al., (2010)</em> suggested a correction to parts of the solution. We make use of this corrected analytical model of the core-fringe degradation approach for implementation in <code>mibitrans</code>.</p>
+<hr />
+<h2 id="fringe-degradation">Fringe Degradation</h2>
+<h3 id="concept">Concept</h3>
+<p>We assume that the bimolecular reaction between the EA (e.g. oxygen or nitrate) and the ED (contaminants) is rapid compared to the groundwater flow velocity. Then, EA concentrations are the only limiting factor and EA and ED cannot co-exist.</p>
+<p>The concentration of the contaminants (ED) after fringe degradation is obtained by superposition. Specifically, the available concentration of EA are subtracted from the ED concentration distribution taking into account the stoichiometric factors. </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{1}
+    C^\text{F}_\mathrm{ED} = \max\left\{ C_\mathrm{ED}^T - C_\mathrm{EA,f}^T~;~0 \right\}
+\end{equation}
 \]</div>
-<div class="arithmatex">\[\tag{4}
-K(x,\mu) = \exp\left[ \left( \frac{x}{2\alpha_x} \right) \left( 1-\sqrt{1+\frac{4\mu \alpha_x}{v}} \right) \right]
+<p>Here, <span class="arithmatex">\(C_\mathrm{EA}^T\)</span> and $C_\mathrm{ED}^T $ are total concentrations of EA and ED prior to degradation. The formulation <span class="arithmatex">\(C_\mathrm{EA,f}^T = \frac{C_\mathrm{EA}^T}{f}\)</span> expresses the concentration of EA as the amount of electron donor it is capable of degrading. Specifically, <span class="arithmatex">\(f\)</span> captures how many <span class="arithmatex">\(g\)</span> of ED can be degraded with <span class="arithmatex">\(1 g\)</span> of EA depending on the reaction stoichiometry and molecular weight ratios. Find details in the subsection <em>Biodegradation stoichiometry</em> below.</p>
+<p>Both concentrations can be determined from solving the non-reactive ADE, i.e. using one of the three transport model classed implemented in <em>mibitrans</em> (section <em>Reactive Transport Theory</em>). The formulation ensures non-negative concentrations as <span class="arithmatex">\(C_\mathrm{ED} = 0\)</span> in case of abundant EA concentrations.</p>
+<h3 id="assumptions">Assumptions</h3>
+<p>This conceptual model comes with several assumptions:</p>
+<ul>
+<li>Reaction between the EA and ED is rapid compared to the groundwater flow velocity.</li>
+<li>Velocity fields and transport coefficients, especially retardation are the same for ED and EA.</li>
+<li>In the presence of multiple EA species, there is no preference in the order of EA consumptions.</li>
+<li>In the presence of multiple ED (and EA), there is no preference for a specific pair of ED and EA.</li>
+</ul>
+<p><em>Koussis et al. (2003)</em> investigated the validity of the fringe-degradation concept (<em>instantaneous reaction</em>), through theoretical analysis and numerical modelling. They concluded that it is generally valid except near the source zone or during initial plume development. The analysis of <em>Ham et al. (2004)</em> highlighted further boundary values and limitations of the approach: for the derivation of the solution, continuous injection is assumed at the origin <span class="arithmatex">\(C(x=0,y=0) = C_0\)</span>. The solution is constructed for steady state plumes. For transient cases, the approach is only formally valid where the retardation factor of the ED is equal to that of the EA. </p>
+<hr />
+<h2 id="core-fringe-degradation_1">Core-Fringe Degradation</h2>
+<p>The same concept of superposition is applied to construct the concentration of the contaminants (ED) after core-fringe degradation. The difference from Eq. (1) is that we do not use the total concentration of ED invariant to degradation, but the ED concentration subject to core degradation, i.e., with linear decay: </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{2}
+C^\text{CF}_{ED}(x,y,z,t)  = \max \left\{ C^\text{C}_{ED}(x,y,z,t) -  C_\mathrm{EA,f}^T~;~0 \right\} 
+\end{equation}
 \]</div>
-<div class="arithmatex">\[\tag{5}
-F_1(x,t) = \text{erfc}\left(\frac{x-vt}{2\sqrt{\alpha_xvt}} \right)
+<p>Similarly, we can construct the concentration distributions of EA after fringe degradation:</p>
+<div class="arithmatex">\[
+\begin{equation}\tag{3}
+ C_\mathrm{EA,f} = \max\left\{ C_\mathrm{EA,f}^T - C_\mathrm{ED}^C~;~0 \right\}
+\end{equation}
 \]</div>
-<div class="arithmatex">\[\tag{6}
-F_1(x,\mu,t) = \text{erfc}\left(\frac{x-vt\sqrt{(1+4\mu\alpha_x/v)}}{2\sqrt{\alpha_xvt}} \right)
+<p>The concentration <span class="arithmatex">\(C_\mathrm{EA,f}(x,y,z,t)\)</span> is still expressed as amount of EA capable of degrading ED given stoichiometric relations. Actual concentrations of EA, <span class="arithmatex">\(C_\mathrm{EA}(x,y,z,t)\)</span> result from back-transformation. Details are outlined in the subsection <em>Biodegradation stoichiometry</em> below.</p>
+<h3 id="implementation-in-mibitrans">Implementation in <em>mibitrans</em></h3>
+<p>The principle is implemented for all three model classes in <em>mibitrans</em>. In each case, concentrations <span class="arithmatex">\(C^\text{C}_{ED}\)</span> and <span class="arithmatex">\(C_\mathrm{EA,f}^T\)</span> are determined using the solution of the respective model class. For the closed form equations of the <code>Bioscreen</code> and <code>Anatrans</code> model classes simplifications in the equations would be possible, following the lines of <em>Gutierrez-Neri et al., (2009)</em> and <em>Hunkeler et al., (2010)</em>, who based their derivation on the model of <em>Domenico, (1987)</em>. However, the integral form of the exact solution implemented in the <code>Mibitrans</code> model class prevents the application of these simplifications. Consequently, concentrations of ED&rsquo;s and EA&rsquo;s pre-degradation (<span class="arithmatex">\(C^\text{C}_{ED}\)</span> and <span class="arithmatex">\(C_\mathrm{EA,f}^T\)</span>) are explicitly calculated and we use superposition to calculate concentrations post-degradation as specified in Eqs. (2) and (3).</p>
+<h3 id="example-for-bioscreen-model">Example for <code>Bioscreen</code> - model</h3>
+<p>For illustration, we construct the concentration distributions for EDs and EAs after core-fringe degradation following the lines of <em>Hunkeler et al., (2010)</em>, who used the model of <em>Domenico, (1987)</em> as implemented in the <code>Bioscreen</code> - model. For details on the derivation, see <em>Hunkeler et al., (2010)</em> and <em>Gutierrez-Neri et al., (2009)</em>.</p>
+<p>The total concentration of ED, invariant to degradation, can be written as </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{4}
+ C_\mathrm{ED}^T = \frac{C^0_\mathrm{ED}}{8}\cdot F_1(x,t) \cdot F_2(x,y) \cdot F_3(x,z)
+\end{equation}
 \]</div>
-<div class="arithmatex">\[\tag{7}
-F_2(x,y) = \left[ \text{erf}\left(\frac{y + Y/2}{2 \sqrt{\alpha_yx}}\right) - \text{erf}\left( \frac{y - Y/2}{2\sqrt{\alpha_yx}} \right) \right]
+<p>Here <span class="arithmatex">\(C^0_{ED}\)</span> is the constant concentrations of ED in the source. We use short notations <span class="arithmatex">\(F_i\)</span> for the individual terms of the transport model (see section in  <em>Transport Model Implementations</em>):</p>
+<div class="arithmatex">\[
+\begin{align}  
+ F_1(x,t) &amp; = \text{erfc}\left(\frac{x-vt}{2\sqrt{\alpha_x-vt}} \right)\tag{5} \\
+ F_2(x,y) &amp; = \text{erf}\left(\frac{y + Y/2}{2 \sqrt{\alpha_yx}}\right) - \text{erf}\left( \frac{y - Y/2}{2\sqrt{\alpha_yx}} \right) 
+\tag{6} \\
+ F_3(x,z) &amp; = \text{erf}\left(\frac{z + Z/2}{2 \sqrt{\alpha_zx}}\right) - \text{erf}\left( \frac{z - Z/2}{2\sqrt{\alpha_zx}} \right) \tag{7}
+\end{align}
 \]</div>
-<h3 id="biodegradation-stoichiometry">Biodegradation stoichiometry</h3>
-<p>As is, equation 1 is only valid if 1g of EA is used to degrade 1g of ED, which is not the case in any degradation reaction.
-For any equation relating EA and ED concentrations to be valid, there has to be unit stoichiometry.
-In case of BIOSCREEN, this is encapsuled in the Biodegradation Capacity (BC). 
-Here electron acceptor concentrations are divided by their respective utilization factor, which is the mass ratio in the biodegradation reaction between the specific EA and ED. i.e. grams of EA required to degrade 1g of ED.
-As BIOSCREEN is specifically designed for modelling BTEX degradation, the mass ratio for an EA is the average between B, T, E and X. 
-By summing the values for each EA, one gets the BC, which expresses EA concentrations in the form of concentration of degradable ED.
-The approach taken by Gutierrez-Neri et al. (2009) instead considers <span class="arithmatex">\(C_{ED}\)</span> and <span class="arithmatex">\(C_{EA}\)</span> in mol electrons per unit of volume.
-This then also causes unit stoichiometry, as for each electron donated, an electron is accepted.
-Conversion to mol electrons per volume is achieved by considering the half-reactions of the ED and EA. </p>
-<h3 id="implementation-to-mibitrans">Implementation to <em>mibitrans</em></h3>
-<p>While Gutierrez-Neri et al. (2009) and Hunkeler et al. (2010) use the Domenico solution for the core-fringe model, the governing principles apply to the exact (Mibitrans) solution as well.
-However, due to the integral involved in the exact solution, it does not resolve to the form of equation 2, like the fully analytical solutions would.
-Instead, <em>mibitrans</em> uses the implemented transport equations as is, and calculates ED and EA concentrations as follows:
-$$ \tag{8}
-C_{ED}(x,y,t)  = \operatorname{max} \left[F_{ED}(x,y,t) -  \left(C_{0,EA} - F_{EA}(x,y,t)\right),0 \right] \
-$$
-$$ \tag{9}
-C_{EA}(x,y,t)  = \operatorname{max} \left[  \left(C_{0,EA} - F_{EA}(x,y,t) \right) - F_{ED}(x,y,t),0 \right]
-$$</p>
-<p>Here, <span class="arithmatex">\(F\)</span> is the <code>Mibitrans</code>, <code>Anatrans</code> or <code>Bioscreen</code> model equation, as described in the <code>Model implementations</code> section of the documentation.
-<span class="arithmatex">\(F_{ED}\)</span> uses the source concentration of the ED and the input decay rate.
-<span class="arithmatex">\(F_{EA}\)</span> uses the source concentration of the EA and does not decay.</p>
-<p>Four additional parameters are needed for this implementation of fringe degradation; electron acceptor concentrations (<span class="arithmatex">\(C_{EA}^i\)</span>), electron acceptor molar weights (<span class="arithmatex">\(mw_{EA}\)</span>), electron acceptor stoichiometric ratio (<span class="arithmatex">\(\Phi_{EA:ED}\)</span>) and electron donor molar weight.
-Where <span class="arithmatex">\(\Phi_{EA:ED}\)</span> is referring to stoichiometry of EA:ED of the entire (not half) biodegradation reaction.
-Parameters for any number electron acceptors can be given, which are transformed based on the stoichiometric parameters given and subsequently summed to obtain a single <span class="arithmatex">\(C_{0,EA}\)</span>.
-Then, for any n amount of electron acceptors, the EA concentration expressed as the concentration of ED it can degrade is
-$$ \tag{10}
-C_{0,EA} =
-\sum_{i=1}^n
-\frac{C_{EA}^i \cdot mw_{ED}}{\Phi_{EA:ED}^i \cdot mw_{ea}}
-$$</p>
-<p>After calculation concentration distribution of <span class="arithmatex">\(C_{ED}(x,y,t)\)</span> and <span class="arithmatex">\(C_{EA}(x,y,t)\)</span>, concentrations of electron acceptors are converted back to their initial units as
-<span class="arithmatex">\(C_{EA}^*(x,y,t) = C_{EA}(x,y,t) \frac{C_{0,EA}}{\sum_{i=1}^n C_{EA}^i}\)</span>. <span class="arithmatex">\(C_{EA}^*(x,y,t)\)</span> represents the sum of electron acceptor concentrations in <span class="arithmatex">\(g/m^3\)</span>.</p>
-<p>Take the biodegradation reactions of oxygen, nitrate and sulphate for benzene:
-$$ \tag{11}
+<p>The concentration of ED subject to linear (core) degradation can be written as </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{8}
+ C_\mathrm{ED}^C = \frac{C^0_\mathrm{ED}}{8}\cdot F_0(x,\mu)\cdot \hat F_1(x,\mu,t) \cdot F_2(x,y) \cdot F_3(x,z)
+\end{equation}
+\]</div>
+<p>where </p>
+<div class="arithmatex">\[
+\begin{align}
+F_0(x,\mu) &amp; = \exp{\left( \frac{x(1-P)}{2\alpha_x} \right)} \tag{9} \\
+\hat F_1(x,\mu,t) &amp;= \text{erfc}\left(\frac{x-vtP}{2\sqrt{\alpha_x vt}} \right) \tag{10}
+\end{align}
+\]</div>
+<p>with <span class="arithmatex">\(P=\sqrt{(1+4\mu\alpha_x/v)}\)</span>. The <span class="arithmatex">\(P\)</span> in the two terms (Eqs. 9 and 10), captures the effect of degradation. In case of no decay (<span class="arithmatex">\(\mu = 0\)</span>) , <span class="arithmatex">\(P\)</span> reduced to <span class="arithmatex">\(1\)</span>, and subsequently <span class="arithmatex">\(F_0(\mu=0) = 1\)</span> and <span class="arithmatex">\(\hat F_1 = F_1\)</span>.</p>
+<p>The total concentration of EA has the form </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{11}
+ C_\mathrm{EA,f}^T = C^0_\mathrm{EA,f} - \frac{C^0_\mathrm{EA,f}}{8}\cdot F_1(x,t) \cdot F_2(x,y) \cdot F_3(x,z)
+\end{equation}
+\]</div>
+<p>Substituting the specific forms of the concentrations (Eqs. 8 and 11) into Eq. (2) results in the following (for simplification, we assume the non-negative case):</p>
+<div class="arithmatex">\[
+\begin{align}
+C^\text{CF}_{ED}(x,y,z,t)  
+ &amp; = \frac{C^0_\mathrm{ED}}{8}\cdot F_0\cdot \hat F_1 \cdot F_2 
+\cdot F_3- \left(C^0_\mathrm{EA,f} - 
+\frac{C^0_\mathrm{EA,f}}{8}\cdot F_1\cdot F_2 \cdot F_3\right)\nonumber\\
+ &amp; = C^\text{T}_{ED}(x,y,z,t) \left( 
+\frac{F_0\cdot \hat F_1}{F_1} + \frac{C^0_\mathrm{EA,f}}{C^0_\mathrm{ED}}\right) - C^0_\mathrm{EA,f}\tag{12}
+\end{align}
+\]</div>
+<p>where we made use of the total concentration of ED (Eq. 4). For <span class="arithmatex">\(f=1\)</span>, Eq. (12) corresponds to the part of equation 7 of <em>Hunkeler et al., (2010)</em> considering the part where ED is in excess of EA.</p>
+<hr />
+<h2 id="biodegradation-stoichiometry">Biodegradation stoichiometry</h2>
+<p>In biodegradation reactions of hydrocarbons reaction stoichiometry is hardly ever 1:1. Fringe degradation reactions typically include multiple ED (such as BTEX) and the multiple EAs (such as oxygen, nitrate and sulfate). </p>
+<p>As an example we list here the (simplified) degradation reactions of benzene:</p>
+<div class="arithmatex">\[
+\begin{equation}\tag{13}
 C_6H_6 + 7.5O_2 \to 6CO_2 + 3H_2O
-$$
-$$\tag{12}
+\end{equation}
+\]</div>
+<div class="arithmatex">\[
+\begin{equation}\tag{14}
 6NO_3^- + 6H^+ + C_6H_6 \to 6CO_2 + 6H_2O + 3N_2
-$$
-$$\tag{13}
+\end{equation}
+\]</div>
+<div class="arithmatex">\[
+\begin{equation}\tag{15}
 7.5H^+ + 3.75SO_4^{2-} + C_6H_6 \to 6CO_2 + 3.75H_2S + 3H_2O
-$$
-Values for <span class="arithmatex">\(\Phi_{EA:ED}^i\)</span> are <span class="arithmatex">\(7.5\)</span>, <span class="arithmatex">\(6\)</span> and <span class="arithmatex">\(3.75\)</span> respectively. 
-Values for other biodegradation reactions are often available in literature.</p>
-<h3 id="source-superposition">(Source) superposition</h3>
-<p>The paper of Gutierrez-Neri et al. (2009) mentions different source conditions (source depletion, pulse-injection), but does not involve multiple source zones (source-superposition), as implemented in <em>mibitrans</em>.
-As both core-fringe degradation and multiple source zones are based on the principle of superposition, and are linear.
-Therefore, it can be argued that (at least in the mathematical sense), it is valid to combine these methods.
-However, no mathematical evidence to support this has been found in literature.</p>
-<h3 id="sources">Sources</h3>
-<p>Borden, R. C., Bedient, P. B., Lee, M. D., Ward, C. H., &amp; Wilson, J. T. (1986). Transport of dissolved hydrocarbons influenced by oxygen-limited biodegradation: 2. Field application. Water Resources Research, 22(13), 1983–1990. https://doi.org/10.1029/WR022i013p01983</p>
-<p>Gutierrez-Neri, M., Ham, P. A. S., Schotting, R. J., &amp; Lerner, D. N. (2009). Analytical modelling of fringe and core biodegradation in groundwater plumes. Journal of Contaminant Hydrology, 107(1), 1–9. https://doi.org/10.1016/j.jconhyd.2009.02.007</p>
-<p>Ham, P. A. S., Schotting, R. J., Prommer, H., &amp; Davis, G. B. (2004). Effects of hydrodynamic dispersion on plume lengths for instantaneous bimolecular reactions. Advances in Water Resources, 27(8), 803–813. https://doi.org/10.1016/j.advwatres.2004.05.008</p>
-<p>Hunkeler, D., Höhener, P., &amp; Atteia, O. (2010). Comments on “Analytical modelling of fringe and core biodegradation in groundwater plumes.” by Gutierrez-Neri et al. in J. Contam. Hydrol. 107: 1–9. Journal of Contaminant Hydrology, 117(1), 1–6. https://doi.org/10.1016/j.jconhyd.2010.06.009</p>
-<p>Koussis, A. D., Pesmajoglou, S., &amp; Syriopoulou, D. (2003). Modelling biodegradation of hydrocarbons in aquifers: When is the use of the instantaneous reaction approximation justified? Journal of Contaminant Hydrology, 60(3), 287–305. https://doi.org/10.1016/S0169-7722(02)00083-9</p>
+\end{equation}
+\]</div>
+<p>For simplifying calculations, we express the concentration of EA as the amount of electron donor it is capable of degrading </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{16}
+    C_\mathrm{EA,f}^T = \frac{C_\mathrm{EA}^T}{f}
+\end{equation}
+\]</div>
+<p>with </p>
+<div class="arithmatex">\[
+\begin{equation}\tag{17}
+f = \frac{\Phi_{EA:ED} M_{w,EA}}{M_{w,ED}} 
+\end{equation}
+\]</div>
+<p>Here, <span class="arithmatex">\(\Phi\)</span> is the stoichiometric ratio of the reaction and <span class="arithmatex">\(M_{w}\)</span> are molecular weights.</p>
+<p>For the example of Benzene degradation, we have <span class="arithmatex">\(f_{B:O_2} = 3.1\)</span>, <span class="arithmatex">\(f_{B:NO_3^-} = 4.8\)</span>, <span class="arithmatex">\(f_{B:NO_3^-} = 4.6\)</span>. Here we use the stoichiometric ratios <span class="arithmatex">\(\Phi_{EA:ED}\)</span> of the reactions (Eqs. 13 - 15) and the molecular masses of the compounds: <span class="arithmatex">\(M_{w,B}= 78.11\)</span> g/mol, <span class="arithmatex">\(M_{w,O_2} = 32\)</span> g/mol, <span class="arithmatex">\(M_{w,NO_3^-} = 62\)</span> g/mol, <span class="arithmatex">\(M_{w,SO_4^{-2}} = 96\)</span> g/mol. </p>
+<p>The following table provides a summary of the stoichiometric ratios <span class="arithmatex">\(\Phi\)</span> for all BTEX compounds as well as for a uniform BTEX mixture. Stoichiometric ratios of other reactions and the molecular masses of the reactants for other biodegradation reactions can be found in literature, e.g. <em>Wiedemeier et al., (1999)</em>.</p>
+<table>
+<thead>
+<tr>
+<th><strong>EA</strong></th>
+<th style="text-align: right;"><strong>Benzene</strong></th>
+<th style="text-align: right;"><strong>Toluene</strong></th>
+<th style="text-align: right;"><strong>Ethylbenzene</strong></th>
+<th style="text-align: right;"><strong>Xylene</strong></th>
+<th style="text-align: right;"><strong>BTEX</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oxygen</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">9.375</td>
+</tr>
+<tr>
+<td>Nitrate</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7.2</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">7.5</td>
+</tr>
+<tr>
+<td>Sulfate</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">5.25</td>
+<td style="text-align: right;">5.25</td>
+<td style="text-align: right;">4.6875</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-in-mibitrans_1">Implementation in <em>mibitrans</em></h3>
+<p>For the calculation in <em>mibitrans</em>, we combine all fringe-degradation reactions per ED. To calculate the total concentration of EA (as e.g. in Eq. 11), we need the (measured) concentration <span class="arithmatex">\(C_\mathrm{EA,f}^{0}\)</span> (transformed to amount of degradable ED) as input. This is constructed by summing the transformed contributions from all reactions:</p>
+<div class="arithmatex">\[
+\begin{equation} \tag{18}
+ C^0_{EA,f} =
+\sum_{i=1}^n
+\frac{C_\mathrm{EA}^{0,i}}{f_{EA:ED}^i}
+=\sum_{i=1}^n
+\frac{C_\mathrm{EA}^{0,i} \cdot M_{w,ED}}{\Phi_{EA:ED}^i \cdot M_{w,EA}^i}
+\end{equation}
+\]</div>
+<p>Here, <span class="arithmatex">\(n\)</span> is the number of reactions involved. <span class="arithmatex">\(C_\mathrm{EA}^i\)</span> is the (measured) concentration <span class="arithmatex">\([g/m^3]\)</span> of electron acceptor <span class="arithmatex">\(i\)</span> (<span class="arithmatex">\(EA^i\)</span>). <span class="arithmatex">\(f_{EA:ED}^i\)</span> is defined in Eq. (19). <span class="arithmatex">\(M_{w,EA}^i\)</span> is the molecular weight <span class="arithmatex">\([g/mol]\)</span> of <span class="arithmatex">\(EA^i\)</span>. <span class="arithmatex">\(\Phi_{EA:ED}^i\)</span> is the stoichiometric ratio of the biodegradation reaction of <span class="arithmatex">\(EA^i\)</span> with the ED. <span class="arithmatex">\(M_{w,ED}\)</span> is the molecular weight in <span class="arithmatex">\(g/mol\)</span> of the ED. </p>
+<p>Running <em>mibitrans</em> with (core-)fringe degradation for each of the model classes (<code>Mibitrans</code>, <code>Anatrans</code>, <code>Bioscreen</code>) requires the four sets of parameters in Eq. (18) as input from the user. Any number <span class="arithmatex">\(n\)</span> of bimolecular reactions can be modeled. The four sets are:</p>
+<ul>
+<li>an array of (measured) EA concentrations <span class="arithmatex">\(C_\mathrm{EA}^i\)</span>, <span class="arithmatex">\(i=1,\ldots,n\)</span></li>
+<li>an array of EA molecular weights <span class="arithmatex">\(M_{w,EA}\)</span>, <span class="arithmatex">\(i=1,\ldots,n\)</span></li>
+<li>an array of EA stoichiometric ratios <span class="arithmatex">\(\Phi_{EA:ED}\)</span>, <span class="arithmatex">\(i=1,\ldots,n\)</span></li>
+<li>the ED molecular weight <span class="arithmatex">\(M_{w,ED}\)</span></li>
+</ul>
+<p>The transformed EA concentration <span class="arithmatex">\(C_\mathrm{EA,f}(x,y,z,t)\)</span> is calculated, alongside the ED post-degradation concentration, using <span class="arithmatex">\(C^0_{EA,f}\)</span> and one of the transport solutions of the model classes. The actual EA concentration distribution <span class="arithmatex">\(C_\mathrm{EA}(x,y,z,t)\)</span> after back-transformation is given by:</p>
+<div class="arithmatex">\[
+\begin{equation}\tag{19}
+C_\mathrm{EA}(x,y,z,t) = C_\mathrm{EA,f}(x,y,z,t) \cdot \frac{C^0_{EA,f}}{\sum_{i=1}^n C_\mathrm{EA}^{0,i}}
+\end{equation}
+\]</div>
+<p>Note, that <em>Gutierrez-Neri et al, (2009)</em> uses a different procedure to create stoichiometrically identical EA and ED concentrations. They convert both concentrations to <span class="arithmatex">\(mol e^- /L\)</span>.</p>
+<p>The outlined approach as implemented in <em>mibitrans</em> has similarities but is more general than the concept of <em>Biodegradation Capacity</em> implemented in BIOSCREEN.  What we define as <span class="arithmatex">\(f\)</span> corresponds to the <em>Utilization Factor</em> in BIOSCREEN. BIOSCREEN uses oxygen, nitrate, sulfate, iron-reduction and methanogenesis as default EAs in BTEX degradation in the <em>Instantaneous Reaction Model</em> (corresponding to fringe-degradation).</p>
+<p>There are no default input values in <em>mibitrans</em> for the EA-related parameters. The values for BTEX degradation with oxygen, nitrate and sulfate as well as the known molecular weights of the reactants are listed in the table above. But users can enter parameters for iron reduction and methanogenesis or any other reaction as well. The choice of appropriate reactants for fringe degradation depends on the circumstances.</p>
+<hr />
+<h2 id="combination-with-source-superposition">Combination with Source Superposition</h2>
+<p>We apply core-fringe degradation in <em>mibitrans</em> in combination with adapted source conditions, including source depletion and source superposition. All these adaptations to the transport setting are based on the principle of superposition. Mathematically, the construction of all concentrations are linear operations. As such, we consider it valid to combine these methods although a formal mathematical evidence is lacking (in literature). The same argumentation is adopted in the paper of <em>Gutierrez-Neri et al. (2009)</em> referring to the extension of their work to different source conditions such as source depletion and pulse-injection.
+It might deserve more attention to study the physical implication of the combined approach, to which extend is it valid and meaningful to combine core-fringe degradation with source superpostion.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>Borden, R. C., and P. B. Bedient (1986). <em>Transport of dissolved hydrocarbons influenced by oxygen-limited biodegradation: 1. Theoretical development</em>, Water Resources Research, 22 (13), 1973–1982, https://doi.org/10.1029/WR022i013p01973</p>
+<p>Borden, R. C., Bedient, P. B., Lee, M. D., Ward, C. H., &amp; Wilson, J. T. (1986). <em>Transport of dissolved hydrocarbons influenced by oxygen-limited biodegradation: 2. Field application</em>,  Water Resources Research, 22(13), 1983–1990. https://doi.org/10.1029/WR022i013p01983</p>
+<p>Domenico, P. A. (1987), <em>An analytical model for multidimensional transport of a decaying contaminant species</em>, Journal of Hydrology, 91 (1), 49–58, https://doi.org/10.1016/0022-1694(87)90127-2.</p>
+<p>Gutierrez-Neri, M., Ham, P. A. S., Schotting, R. J., &amp; Lerner, D. N. (2009). <em>Analytical modelling of fringe and core biodegradation in groundwater plumes</em>, Journal of Contaminant Hydrology, 107(1), 1–9. https://doi.org/10.1016/j.jconhyd.2009.02.007</p>
+<p>Ham, P. A. S., Schotting, R. J., Prommer, H., &amp; Davis, G. B. (2004). <em>Effects of hydrodynamic dispersion on plume lengths for instantaneous bimolecular reactions</em>, Advances in Water Resources, 27(8), 803–813. https://doi.org/10.1016/j.advwatres.2004.05.008</p>
+<p>Hunkeler, D., Höhener, P., &amp; Atteia, O. (2010). <em>Comments on “Analytical modelling of fringe and core biodegradation in groundwater plumes.” by Gutierrez-Neri et al. in J. Contam. Hydrol. 107: 1–9</em>, Journal of Contaminant Hydrology, 117(1), 1–6. https://doi.org/10.1016/j.jconhyd.2010.06.009</p>
+<p>Koussis, A. D., Pesmajoglou, S., &amp; Syriopoulou, D. (2003). <em>Modelling biodegradation of hydrocarbons in aquifers: When is the use of the instantaneous reaction approximation justified?</em> Journal of Contaminant Hydrology, 60(3), 287–305. https://doi.org/10.1016/S0169-7722(02)00083-9</p>
+<p>Wiedemeier, T., H. Rifai, C. J. Newell, and J. T. Wilson (1999). <em>Natural attenuation of fuels and chlorinated solvents in the subsurface</em>, John Wiley and Sons, Inc., New York, NY (United States), https://doi.org/10.1002/9780470172964</p>
 
 
 

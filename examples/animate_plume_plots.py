@@ -55,7 +55,7 @@ mbt_results_fringe = mbt_model.run()
 # save it to a .gif file, with the fps as an optional argument.
 
 anim = mbt_results_nodecay.centerline(animate=True)
-anim.save("plume_nd_animation.gif", fps=10)
+# anim.save("plume_nd_animation.gif", fps=10)
 plt.clf()
 
 # Combine multiple models by using list input
@@ -65,7 +65,7 @@ anim2 = mbt.centerline(
     legend_names=["no decay", "linear decay", "core-fringe degradation"],
     animate=True,
 )
-anim2.save("plume_center_animation.gif", fps=10)
+# anim2.save("plume_center_animation.gif", fps=10)
 plt.clf()
 
 # Also works for transverse plots
@@ -76,7 +76,7 @@ anim3 = mbt.transverse(
     legend_names=["no decay", "linear decay", "core-fringe degradation"],
     animate=True,
 )
-anim3.save("plume_trans_animation.gif", fps=10)
+# anim3.save("plume_trans_animation.gif", fps=10)
 plt.clf()
 
 # For breakthrough curve, animation draws the next point for each time step.
@@ -87,17 +87,17 @@ anim4 = mbt.breakthrough(
     legend_names=["no decay", "linear decay", "core-fringe degradation"],
     animate=True,
 )
-anim4.save("plume_btc_animation.gif", fps=10)
+# anim4.save("plume_btc_animation.gif", fps=10)
 plt.clf()
 
 # Animate 2-dimensional and 3-dimensional plots as well
 
 anim5 = mbt_results_fringe.plume_2d(animate=True, cmap="viridis")
-anim5.save("plume_2d_animation.gif", fps=10)
+# anim5.save("plume_2d_animation.gif", fps=10)
 plt.clf()
 
 anim6 = mbt_results_nodecay.plume_3d(animate=True, cmap="viridis")
-anim6.save("plume_3d_animation.gif", fps=10)
+# anim6.save("plume_3d_animation.gif", fps=10)
 plt.close()
 
 # Currently it is not possible to adjust individual line colors/styles when animating multiple models in a single plot.

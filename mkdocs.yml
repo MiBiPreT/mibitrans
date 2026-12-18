@@ -10,29 +10,27 @@ copyright: Copyright &copy; 2026 Alraune Zech, Jorrit Bakker, Robin Richardson, 
 nav:
   - Home: index.md
   - Introduction: introduction/introduction.md
-  - Background:
-    - Transport Theory: background/transporttheory.md
-    - Parameter Overview: background/parameters.md
-    - Transport Model Setup: background/modelsetup.md
-    - Model implementations: background/modelimplementations.md
-    - Instant Reaction Model: background/instantreaction.md
+  - Using mibitrans:
+    - Getting Started: getting_started/getting_started.ipynb  
+    - All the Features: getting_started/basic_use_of_mibitrans.ipynb
+    - Parameter Overview: getting_started/parameters.md
+  - Background & Implementation:
+    - Reactive Transport Theory: background/transporttheory.md
+    - Transport Model Implementations: background/modelsetup.md
     - Core-fringe Degradation: background/core-fringe.md
-    - Chain Decay: background/chaindecay.md
     - Mass Balance: background/massbalance.md
+    - Chain Decay: background/chaindecay.md
+    - Software Architecture and Management: background/implementation.md
     - BIOSCREEN: background/bioscreen.md
-  - Implementation: 
-    - Implementation: implementation/implementation.md
-    - Example data: implementation/exampledata.md
-  - Examples:
-    - Walkthrough: examples/basic_use_of_mibitrans.ipynb
-    - Walkthrough animations: examples/animate_plume_plots.py
-    - Bemidji oil pipeline burst: examples/example_bemidji.ipynb
+  - Examples & Benchmarking:
+    - Example Data: examples/exampledata.md
+    - Bemidji Oil Pipeline Burst: examples/example_bemidji.ipynb
     - Keesler Air-Force Base: examples/example_keesler.ipynb
-    - Ghent fieldsite: examples/example_ghent.ipynb
-    - Comparison Mibitrans with Anatrans: examples/example_mibitrans_anatrans.ipynb
+    - Ghent Site: examples/example_ghent.ipynb
     - Comparison with BIOSCREEN: examples/benchmarking_BIOSCREEN.ipynb
     - Comparison with BIOCHLOR: examples/benchmarking_BIOCHLOR.ipynb
-
+    - Comparison Mibitrans with Anatrans: examples/example_mibitrans_anatrans.ipynb
+    - Animations: examples/animate_plume_plots.py
   - Development: development/development.md
   - API Reference:
     - Data: reference/reference_data.md
